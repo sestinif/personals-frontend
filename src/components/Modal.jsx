@@ -35,16 +35,16 @@ export default function Modal({ open, onClose, title, children }) {
       onClick={(e) => { if (e.target === overlayRef.current) onClose() }}
     >
       <div
-        className="relative bg-surface surface-raised rounded-[14px] w-full max-w-md max-h-[calc(100vh-2rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto scroll-contain border border-line fx"
+        className="relative surface-raised rounded-[24px] w-full max-w-md max-h-[calc(100vh-2rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto scroll-contain fx"
         data-fx={isVisible ? 'on' : open ? 'pre' : 'out'}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
-          <h3 className="text-[16px] font-medium text-ink">{title}</h3>
-          <button onClick={onClose} aria-label="Close" className="press hit w-8 h-8 -mr-1.5 inline-flex items-center justify-center rounded-lg text-ink-dim hover:text-ink hover:bg-white/[0.06] transition-colors">
+        <div className="flex items-center justify-between px-6 pt-5 pb-1">
+          <h3 className="text-[18px] font-medium tracking-[-0.01em] text-ink">{title}</h3>
+          <button onClick={onClose} aria-label="Close" className="press hit w-9 h-9 -mr-2 inline-flex items-center justify-center rounded-full text-ink-dim hover:text-ink hover:bg-white/[0.06] transition-colors">
             <XIcon className="w-5 h-5" />
           </button>
         </div>
-        <div className="px-5 py-5">{children}</div>
+        <div className="px-6 pt-4 pb-6">{children}</div>
       </div>
     </div>
   )

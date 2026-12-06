@@ -26,7 +26,20 @@ const wdBase = { configured: true, start_month: '2026-11', current_month: '2026-
 const wdMonth = (m) => m === '2026-11'
   ? { ...wdBase, month: m, total_eur: 2500, items: wdItems, not_counted: { count: 2, total_eur: 5063 } }
   : { ...wdBase, month: m, total_eur: 420, items: [{ date: '2026-12-02', transfer_id: '9', name: 'Revolut Personale, fine', amount_eur: 420, share: 1, counted_eur: 420 }], not_counted: { count: 0, total_eur: 0 } }
+// Worst case (break-ui): five-figure month, 12 closed months, long and short names, half shares.
+const wdWorst = () => {
+  const months = ['2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'].map((m, i) => ({ month: m, total_eur: [0, 12.5, 84210.4, 3120, 98765.43, 1, 450, 22000, 7, 15300.99, 640, 123456.78][i] }))
+  return { configured: true, start_month: '2025-12', current_month: '2026-11', month: '2026-11', total_eur: 123456.78, months,
+    items: [
+      { date: '2026-11-30', transfer_id: 'w1', name: 'Revolut Personale, fine mese, saldo affitto e spese condominiali arretrate', amount_eur: 98765.43, share: 1, counted_eur: 98765.43 },
+      { date: '2026-11-21', transfer_id: 'w2', name: 'Jo', amount_eur: 49380.70, share: 0.5, counted_eur: 24690.35 },
+      { date: '2026-11-02', transfer_id: 'w3', name: '', amount_eur: 1, share: 1, counted_eur: 1 },
+    ],
+    not_counted: { count: 1, total_eur: 1284567.9 }, sync: { added: 0, error: 'Wise' } }
+}
+
 const wdLoad = (variant) => async (m) => {
+  if (variant === 'worst') return wdWorst()
   if (variant === 'down') throw new Error('Numbers did not answer. Try again in a minute.')
   if (variant === 'off') return { configured: false }
   if (variant === 'early') return { configured: true, month: '2026-10', total_eur: 0, items: [], start_month: '2026-11', current_month: '2026-10', not_counted: { count: 0, total_eur: 0 }, sync: {} }
@@ -106,6 +119,15 @@ export default function Preview() {
   if (p === 'kit') content = <Kit />
   else if (p === 'sheet') content = <Sheet />
   else if (p === 'forms') content = <Forms />
+  else if (p === 'account-worst') {
+    const wa = { id: 9, name: 'Banca Popolare di Sondrio — Conto Corrente Cointestato Famiglia', color: '#333', icon: 'building', total: 0 }
+    const we = [
+      { id: 901, account_id: 9, name: 'Assicurazione casa, auto e responsabilità civile del capofamiglia', amount: 12345.67, frequency: 'yearly', expense_type: 'subscription', renewal_day: '', end_date: '' },
+      { id: 902, account_id: 9, name: 'X', amount: 0.99, frequency: 'monthly', expense_type: 'subscription', renewal_day: '31', end_date: '' },
+      { id: 903, account_id: 9, name: 'Finanziamento cucina', amount: 9876.54, frequency: 'monthly', expense_type: 'financing', renewal_day: '1', end_date: '2031-06-01' },
+    ]
+    content = <AccountView account={wa} expenses={we} onAddExpense={noop} onEditExpense={noop} onDeleteExpense={noop} onEditAccount={noop} onDeleteAccount={noop} />
+  }
   else if (p === 'account') content = <AccountView account={accounts.find((a) => a.id === 3)} expenses={expenses} onAddExpense={noop} onEditExpense={noop} onDeleteExpense={noop} onEditAccount={noop} onDeleteAccount={noop} />
   else content = <Dashboard loadWithdrawals={wdLoad()} />
 

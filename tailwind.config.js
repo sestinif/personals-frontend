@@ -6,19 +6,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Hanken Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Geist', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
-        /* ===== Mercury dark palette (same token names, new values) ===== */
-        bg: '#14141B',          // page background
-        surface: '#1B1B24',      // card / surface
-        surface2: '#23232E',     // elevated: inputs / hover / modal
-        line: 'rgba(255,255,255,0.08)',      // default border (1px)
-        'line-strong': 'rgba(255,255,255,0.16)', // emphasis border
-        ink: '#EDEDF3',          // text primary
-        'ink-dim': '#9A9AA8',    // text secondary
-        'ink-faint': '#9A9AA8',  // text tertiary (single secondary grey)
+        /* ===== Notte: near-black, flat, one indigo accent (same token names) ===== */
+        bg: '#0B0B0D',          // page background
+        surface: '#131316',      // the rare raised surface (sheet, dialog)
+        surface2: '#1C1C20',     // fills: secondary buttons, chips, logo tiles
+        line: 'rgba(255,255,255,0.07)',      // hairline (1px)
+        'line-strong': 'rgba(255,255,255,0.14)', // field edge
+        ink: '#F2F2F4',          // text primary
+        'ink-dim': '#8E8E98',    // text secondary (6.3:1 on bg)
+        'ink-faint': '#8E8E98',  // text tertiary (single secondary grey)
         accent: '#8D9BFF',       // indigo accent / primary
         'accent-strong': '#8D9BFF', // flat: same indigo
         pos: '#4FD1A1',          // positive / gain
@@ -28,12 +28,12 @@ export default {
         'tone-1': '#4FD1A1',
         'tone-2': '#2E9C78',
         'tone-3': '#1D6350',
-        'tone-mute': '#6B6B7B',
+        'tone-mute': '#3C3C46',
 
         /* brand scale remapped to indigo so every brand-* utility adopts it */
         brand: {
-          50: '#23232E',
-          100: '#23232E',
+          50: '#1C1C20',
+          100: '#1C1C20',
           200: '#5F69B8',
           300: '#8D9BFF',
           400: '#8D9BFF',
@@ -42,7 +42,7 @@ export default {
           700: '#A3AEFF',
           800: '#5F69B8',
           900: '#3D4272',
-          950: '#23232E',
+          950: '#1C1C20',
         },
       },
       animation: {

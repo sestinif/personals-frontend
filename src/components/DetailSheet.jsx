@@ -48,39 +48,39 @@ export default function DetailSheet({ open, onClose, title, subtitle, avatar, am
         onClick={onClose}
       />
       <div
-        className={`absolute left-0 right-0 bottom-0 sheet-max scroll-contain overflow-y-auto bg-surface surface-raised border-t border-line rounded-t-[20px] p-[10px_18px_24px]
-          sm:left-auto sm:top-0 sm:bottom-0 sm:right-0 sm:w-[380px] sm:max-h-none sm:h-full sm:rounded-none sm:border-t-0 sm:border-l sm:p-6
+        className={`absolute left-0 right-0 bottom-0 sheet-max scroll-contain overflow-y-auto surface-raised rounded-t-[28px] p-[10px_24px_28px]
+          sm:left-auto sm:top-0 sm:bottom-0 sm:right-0 sm:w-[400px] sm:max-h-none sm:h-full sm:rounded-none sm:border-l sm:border-line sm:p-8
           transition-[transform,opacity] duration-200 ease-out ${shown ? 'opacity-100 translate-y-0 sm:translate-x-0' : 'opacity-0 motion-safe:translate-y-full motion-safe:sm:translate-y-0 motion-safe:sm:translate-x-full'}`}
       >
-        <div className="w-9 h-1 rounded-full bg-white/[0.16] mx-auto mb-4 sm:hidden" />
-        <div className="flex items-start gap-3 mb-3">
+        <div className="w-9 h-1 rounded-full bg-white/[0.14] mx-auto mb-6 sm:hidden" />
+        <div className="flex items-start gap-3 mb-7">
           {avatar}
           <div className="flex-1 min-w-0">
-            <div className="text-[16px] leading-[1.35] text-ink break-words text-pretty">{title}</div>
+            <div className="text-[18px] font-medium tracking-[-0.01em] leading-[1.3] text-ink break-words text-pretty">{title}</div>
             {subtitle && <div className="text-[13px] text-ink-dim truncate">{subtitle}</div>}
           </div>
-          <button onClick={onClose} aria-label="Close" className="press hit hidden sm:inline-flex w-8 h-8 items-center justify-center rounded-lg text-ink-dim hover:text-ink hover:bg-white/[0.06] transition-colors">
+          <button onClick={onClose} aria-label="Close" className="press hit hidden sm:inline-flex w-9 h-9 items-center justify-center rounded-full text-ink-dim hover:text-ink hover:bg-white/[0.06] transition-colors">
             <XIcon className="w-5 h-5" />
           </button>
         </div>
-        {amount && <div className="text-[29px] tracking-tight text-ink mb-3 font-number">{amount}</div>}
+        {amount && <div className="text-[clamp(32px,10vw,44px)] font-medium tracking-[-0.045em] leading-[1.05] text-ink mb-7 font-number break-words">{amount}</div>}
         <dl>
           {rows.map((r, i) => (
-            <div key={i} className="flex items-center justify-between gap-4 py-[11px] border-t border-line text-[14px]">
+            <div key={i} className="flex items-center justify-between gap-4 py-3 border-t border-line text-[15px]">
               <dt className="text-ink-dim">{r.label}</dt>
               <dd className="text-ink text-right min-w-0 break-words">{r.value}</dd>
             </div>
           ))}
         </dl>
-        <div className="flex gap-2 mt-4">
+        <div className="flex gap-2 mt-7">
           {onEdit && (
-            <button onClick={onEdit} className="press flex-1 inline-flex items-center justify-center gap-2 py-[11px] text-[15px] text-ink bg-transparent border border-line rounded-full hover:border-line-strong">
+            <button onClick={onEdit} className="press flex-1 min-w-0 inline-flex items-center justify-center gap-2 h-12 px-3 whitespace-nowrap text-[15px] font-medium text-ink bg-white/[0.07] rounded-full hover:bg-white/[0.1] transition-colors">
               <PencilIcon className="w-4 h-4" />Edit
             </button>
           )}
           <button
             onClick={handleDelete}
-            className={`press flex-1 inline-flex items-center justify-center gap-2 py-[11px] text-[15px] text-neg rounded-full border ${armed ? 'bg-neg/[0.12] border-neg/40' : 'bg-transparent border-line'}`}
+            className={`press flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 h-12 px-3 whitespace-nowrap text-[15px] max-[360px]:text-[14px] font-medium text-neg rounded-full transition-colors ${armed ? 'bg-neg/[0.16]' : 'bg-white/[0.07] hover:bg-white/[0.1]'}`}
           >
             <TrashIcon className="w-4 h-4" />{armed ? 'Confirm' : deleteLabel}
           </button>

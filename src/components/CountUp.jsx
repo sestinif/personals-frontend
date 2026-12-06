@@ -31,3 +31,16 @@ export function useCountUp(target, ms = 700) {
 export function CountEur({ value }) {
   return <>{eur(useCountUp(value))}</>
 }
+
+// The same counted figure, laid out as a hero: currency and cents in grey, set high.
+// Only the presentation of eur()'s string changes; if it ever has another shape it is shown whole.
+export function HeroEur({ value, className = '' }) {
+  const text = eur(useCountUp(value))
+  const m = /^(-?)(€)(.*?)(\.\d+)?$/.exec(text)
+  if (!m) return <span className={`font-number hero-amount ${className}`}>{text}</span>
+  return (
+    <span className={`font-number hero-amount ${className}`}>
+      {m[1]}<span className="hero-dim hero-cur">{m[2]}</span>{m[3]}{m[4] && <span className="hero-dim hero-dec">{m[4]}</span>}
+    </span>
+  )
+}

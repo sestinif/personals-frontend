@@ -4,10 +4,10 @@ import { PlusIcon } from './Icons'
 // On desktop the action shows its label; on phones (≤640px) it is a round "+".
 export default function PageHead({ greeting, title, actionLabel, onAction }) {
   return (
-    <div className="flex items-start justify-between gap-3 mb-5">
+    <div className="flex items-start justify-between gap-3 mb-8">
       <div className="min-w-0">
-        {greeting && <div className="text-[15px] text-ink-dim">{greeting}</div>}
-        <h1 className="text-[25px] font-medium text-ink tracking-tight leading-tight">{title}</h1>
+        {greeting && <div className="text-[14px] text-ink-dim">{greeting}</div>}
+        <h1 className="text-[28px] font-medium text-ink tracking-[-0.025em] leading-tight mt-0.5">{title}</h1>
       </div>
       {onAction && (
         <button

@@ -47,7 +47,7 @@ function ToastItem({ toast, onRemove }) {
   return (
     <div
       data-fx={fx}
-      className="fx toast-surface flex items-start gap-3 ps-3.5 pe-4 py-3 rounded-xl text-ink text-[14px] leading-[1.4] font-medium sm:max-w-[360px]"
+      className="fx toast-surface flex items-start gap-3 ps-4 pe-4 py-3.5 rounded-2xl text-ink text-[14px] leading-[1.4] font-medium sm:max-w-[360px]"
     >
       <span className={`flex-shrink-0 mt-[1px] ${colors[toast.type] || colors.info}`}>{icons[toast.type] || icons.info}</span>
       <span className="min-w-0 break-words text-pretty">{toast.message}</span>

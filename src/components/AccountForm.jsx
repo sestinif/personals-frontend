@@ -9,7 +9,7 @@ const iconOptions = [
   { value: 'briefcase', label: 'Business' },
 ]
 
-const fieldClass = 'w-full h-11 px-3 bg-transparent border border-line-strong rounded-lg text-ink text-[16px] placeholder:text-ink-dim focus:border-accent outline-none transition-colors'
+const fieldClass = 'w-full h-12 px-3.5 bg-transparent border border-line-strong rounded-xl text-ink text-[16px] placeholder:text-ink-dim focus:border-accent outline-none transition-colors'
 const labelClass = 'block text-[13px] text-ink-dim mb-1.5'
 
 export default function AccountForm({ account, onSubmit, onCancel }) {
@@ -49,10 +49,10 @@ export default function AccountForm({ account, onSubmit, onCancel }) {
               key={opt.value}
               type="button"
               onClick={() => setForm({ ...form, icon: opt.value })}
-              className={`press flex flex-col items-center gap-1.5 py-2.5 rounded-lg border text-[13px] transition-colors ${
+              className={`press flex flex-col items-center gap-1.5 py-3 rounded-xl border text-[13px] transition-colors ${
                 form.icon === opt.value
                   ? 'border-accent bg-surface2 text-ink'
-                  : 'border-line text-ink-dim hover:border-line-strong hover:text-ink'
+                  : 'border-transparent bg-white/[0.03] text-ink-dim hover:text-ink'
               }`}
             >
               <AccountIcon icon={opt.value} className="w-5 h-5" />
@@ -63,10 +63,10 @@ export default function AccountForm({ account, onSubmit, onCancel }) {
       </div>
 
       <div className="flex gap-3 pt-1">
-        <button type="button" onClick={onCancel} className="press flex-1 h-11 text-[15px] text-ink-dim bg-transparent border border-line rounded-full hover:border-line-strong hover:text-ink transition-colors">
+        <button type="button" onClick={onCancel} className="press flex-1 h-12 text-[15px] font-medium text-ink bg-white/[0.07] rounded-full hover:bg-white/[0.1] transition-colors">
           Cancel
         </button>
-        <button type="submit" className="flex-1 h-11 text-[15px] font-medium text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors">
+        <button type="submit" className="flex-1 h-12 text-[15px] font-medium text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors">
           {account ? 'Update' : 'Add'}
         </button>
       </div>

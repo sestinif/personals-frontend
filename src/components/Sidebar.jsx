@@ -37,7 +37,7 @@ export default function Sidebar({ accounts, activeView, countFor, onSelect, onAd
             <button key={a.id} onClick={() => onSelect(`account-${a.id}`)} className={itemClass(active)}>
               <Avatar name={a.name} size={26} />
               <span className="truncate flex-1 text-left">{a.name}</span>
-              <span className={`text-[13px] font-number px-2 py-0.5 rounded-full ${active ? 'bg-bg text-ink-dim' : 'bg-surface2 text-ink-dim'}`}>
+              <span className="text-[13px] font-number text-ink-dim">
                 {countFor(a.id)}
               </span>
             </button>
@@ -45,8 +45,8 @@ export default function Sidebar({ accounts, activeView, countFor, onSelect, onAd
         })}
       </nav>
 
-      <div className="px-3 pb-4 pt-2 space-y-1.5 border-t border-line">
-        <button onClick={onAddExpense} className="press w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-full text-[14px] font-medium text-bg bg-accent hover:bg-brand-700 transition-colors">
+      <div className="px-3 pb-5 pt-3 space-y-1 border-t border-line">
+        <button onClick={onAddExpense} className="press w-full flex items-center gap-2.5 px-3.5 py-2.5 mb-2 rounded-full text-[14px] font-medium text-bg bg-accent hover:bg-brand-700 transition-colors">
           <PlusIcon className="w-[18px] h-[18px]" />New Expense
         </button>
         <button onClick={onAddAccount} className="press w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[14px] text-ink-dim hover:bg-white/[0.03] hover:text-ink transition-colors">
