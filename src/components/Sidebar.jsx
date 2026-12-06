@@ -17,7 +17,7 @@ export default function Sidebar({ accounts, activeView, countFor, onSelect, onAd
           <div className="text-[13px] text-ink-dim">Recurring Expenses</div>
         </div>
         {onClose && (
-          <button onClick={onClose} aria-label="Close menu" className="press hit md:hidden ml-auto -mr-1 w-9 h-9 inline-flex items-center justify-center rounded-lg text-ink-dim hover:text-ink hover:bg-white/[0.04] transition-colors">
+          <button onClick={onClose} aria-label="Close menu" className="press hit md:hidden ml-auto -mr-1 w-9 h-9 inline-flex items-center justify-center rounded-full text-ink-dim hover:text-ink hover:bg-white/[0.04] transition-colors">
             <XIcon className="w-5 h-5" />
           </button>
         )}

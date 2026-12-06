@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Settings from '../components/Settings'
 import Dashboard from '../components/Dashboard'
 import AccountView from '../components/AccountView'
 import Sidebar from '../components/Sidebar'
@@ -117,6 +118,7 @@ export default function Preview() {
 
   let content
   if (p === 'kit') content = <Kit />
+  else if (p === 'settings') content = <Settings />
   else if (p === 'sheet') content = <Sheet />
   else if (p === 'forms') content = <Forms />
   else if (p === 'account-worst') {
