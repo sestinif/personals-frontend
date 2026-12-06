@@ -30,7 +30,7 @@ export default function AuthPage({ onAuth, apiUrl }) {
   }
 
   return (
-    <div className="app-fill bg-bg app-canvas flex items-center justify-center p-4">
+    <div className="app-fill bg-bg app-canvas flex items-center justify-center px-4 pt-[calc(1rem_+_var(--sat))] pb-[calc(1rem_+_var(--sab))]">
       <div className="w-full max-w-[360px]">
         <div className="text-center mb-7">
           <BrandMark size={48} className="mx-auto mb-4" />

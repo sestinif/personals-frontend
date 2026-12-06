@@ -9,7 +9,7 @@ const itemClass = (active) =>
 
 export default function Sidebar({ accounts, activeView, countFor, onSelect, onAddExpense, onAddAccount, onLogout, onClose }) {
   return (
-    <div className="w-[260px] h-full flex flex-col bg-bg border-r border-line">
+    <div className="w-[calc(260px_+_var(--sal))] h-full flex flex-col bg-bg border-r border-line pt-[var(--sat)] pb-[var(--sab)] pl-[var(--sal)]">
       <div className="px-5 py-5 flex items-center gap-3">
         <BrandMark size={36} />
         <div className="min-w-0">

@@ -121,13 +121,13 @@ function AppContent({ onLogout }) {
       </aside>
 
       <main className="flex-1 overflow-y-auto app-canvas">
-        <div className="md:hidden sticky top-0 z-10 bg-bg px-3 py-2">
+        <div className="md:hidden sticky top-0 z-10 bg-bg px-3 pb-2 pt-[calc(0.5rem_+_var(--sat))]">
           <button onClick={() => setSidebarOpen(true)} aria-label="Open menu" className="press hit w-10 h-10 inline-flex items-center justify-center rounded-full text-ink hover:bg-white/[0.05]">
             <svg className="ico w-5 h-5" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
           </button>
         </div>
 
-        <div key={activeView} className="px-6 md:px-12 pt-6 pb-16 md:py-12 max-w-5xl">
+        <div key={activeView} className="px-6 md:px-12 pt-6 pb-[calc(4rem_+_var(--sab))] md:py-12 max-w-5xl">
           {activeAccount ? (
             <AccountView
               account={activeAccount}

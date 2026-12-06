@@ -70,7 +70,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={addToast}>
       {children}
-      <div role="status" aria-live="polite" className="fixed bottom-6 inset-x-4 sm:inset-x-auto sm:right-6 z-[100] flex flex-col items-stretch sm:items-end gap-2 pointer-events-none">
+      <div role="status" aria-live="polite" className="fixed bottom-[calc(1.5rem_+_var(--sab))] inset-x-4 sm:inset-x-auto sm:right-6 z-[100] flex flex-col items-stretch sm:items-end gap-2 pointer-events-none">
         {toasts.map((toast) => (
           <ToastItem key={toast.id} toast={toast} onRemove={() => removeToast(toast.id)} />
         ))}

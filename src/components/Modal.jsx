@@ -31,11 +31,11 @@ export default function Modal({ open, onClose, title, children }) {
   return (
     <div
       ref={overlayRef}
-      className={`fixed inset-0 z-50 backdrop-modal scroll-contain flex items-center justify-center p-4 transition-opacity ease-out ${isVisible ? 'opacity-100 duration-300' : 'opacity-0 duration-150'}`}
+      className={`fixed inset-0 z-50 backdrop-modal scroll-contain flex items-center justify-center px-4 pt-[calc(1rem_+_var(--sat))] pb-[calc(1rem_+_var(--sab))] transition-opacity ease-out ${isVisible ? 'opacity-100 duration-300' : 'opacity-0 duration-150'}`}
       onClick={(e) => { if (e.target === overlayRef.current) onClose() }}
     >
       <div
-        className="relative surface-raised rounded-[24px] w-full max-w-md max-h-[calc(100vh-2rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto scroll-contain fx"
+        className="relative surface-raised rounded-[24px] w-full max-w-md max-h-[calc(100vh-2rem)] max-h-[calc(100dvh_-_2rem_-_var(--sat)_-_var(--sab))] overflow-y-auto scroll-contain fx"
         data-fx={isVisible ? 'on' : open ? 'pre' : 'out'}
       >
         <div className="flex items-center justify-between px-6 pt-5 pb-1">

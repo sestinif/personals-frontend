@@ -48,8 +48,8 @@ export default function DetailSheet({ open, onClose, title, subtitle, avatar, am
         onClick={onClose}
       />
       <div
-        className={`absolute left-0 right-0 bottom-0 sheet-max scroll-contain overflow-y-auto surface-raised rounded-t-[28px] p-[10px_24px_28px]
-          sm:left-auto sm:top-0 sm:bottom-0 sm:right-0 sm:w-[400px] sm:max-h-none sm:h-full sm:rounded-none sm:border-l sm:border-line sm:p-8
+        className={`absolute left-0 right-0 bottom-0 sheet-max scroll-contain overflow-y-auto surface-raised rounded-t-[28px] pt-[10px] px-6 pb-[calc(28px_+_var(--sab))]
+          sm:left-auto sm:top-0 sm:bottom-0 sm:right-0 sm:w-[400px] sm:max-h-none sm:h-full sm:rounded-none sm:border-l sm:border-line sm:p-8 sm:pt-[calc(2rem_+_var(--sat))] sm:pb-[calc(2rem_+_var(--sab))] sm:pr-[calc(2rem_+_var(--sar))]
           transition-[transform,opacity] duration-200 ease-out ${shown ? 'opacity-100 translate-y-0 sm:translate-x-0' : 'opacity-0 motion-safe:translate-y-full motion-safe:sm:translate-y-0 motion-safe:sm:translate-x-full'}`}
       >
         <div className="w-9 h-1 rounded-full bg-white/[0.14] mx-auto mb-6 sm:hidden" />

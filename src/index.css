@@ -14,6 +14,13 @@
 
 @layer base {
   html {
+    /* iPhone notch, Dynamic Island and home bar. viewport-fit=cover (index.html)
+       lets the page run edge to edge; these pad the content back out of them.
+       0px on desktop and older phones. */
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
     /* Native controls (select menus, scrollbars, autofill) render dark too. */
     color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
