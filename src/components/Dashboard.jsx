@@ -53,13 +53,13 @@ function MonthsCard({ months, selected, start, today, onGo }) {
   for (let m = today; m >= start && list.length < 12; m = shiftMonth(m, -1)) list.unshift({ month: m, total: byMonth.get(m) || 0 })
   const max = Math.max(1, ...list.map((m) => m.total))
   return (
-    <div className="card p-[18px]">
-      <div className="text-[13px] text-ink-dim mb-1">Month by Month</div>
+    <div className="card p-[18px] grid grid-cols-[36px_minmax(0,1fr)_auto] gap-x-3">
+      <div className="col-span-3 text-[13px] text-ink-dim mb-1">Month by Month</div>
       {list.map((m) => (
-        <button key={m.month} onClick={() => onGo(m.month)} className={`w-full grid grid-cols-[36px_1fr_auto] gap-3 items-center py-3 border-t border-line text-[14px] text-left transition-colors hover:bg-white/[0.02] ${m.month === selected ? 'text-ink' : 'text-ink-dim'}`}>
+        <button key={m.month} onClick={() => onGo(m.month)} className={`col-span-3 grid grid-cols-subgrid items-center py-3 border-t border-line text-[14px] text-left transition-colors hover:bg-white/[0.02] active:bg-white/[0.04] ${m.month === selected ? 'text-ink' : 'text-ink-dim'}`}>
           <span>{monthShort(m.month)}</span>
-          <span className="bar-track"><span className="bar-fill" style={{ width: `${(m.total / max) * 100}%`, background: m.month === selected ? '#4FD1A1' : '#2E9C78', minWidth: m.total > 0 ? 3 : 0 }} /></span>
-          <span className="font-number whitespace-nowrap">{eur(m.total)}</span>
+          <span className="bar-track"><span className={`bar-fill ${m.month === selected ? 'bg-accent' : 'bg-tone-mute'}`} style={{ width: `${(m.total / max) * 100}%`, minWidth: m.total > 0 ? 3 : 0 }} /></span>
+          <span className="font-number whitespace-nowrap text-right">{eur(m.total)}</span>
         </button>
       ))}
     </div>
@@ -72,7 +72,7 @@ function itemSub(item) {
 }
 
 function Notice({ tone, children }) {
-  return <div className={`text-[14px] mt-4 ${tone === 'warn' ? 'text-neg' : 'text-ink-dim'}`}>{children}</div>
+  return <div className={`text-[14px] mt-4 text-pretty ${tone === 'warn' ? 'text-neg' : 'text-ink-dim'}`}>{children}</div>
 }
 
 // The real monthly spend: what left the business account for personal use, as it happens.
@@ -104,9 +104,10 @@ function Spent({ load }) {
       </div>
     )
   }
-  if (!data) return <div className="card p-[18px] mb-[14px] animate-pulse h-[132px]" />
+  // The pulse sits on an inner box: on the outer node it would replace the .stagger entrance and replay it when the data lands.
+  if (!data) return <div className="mb-[14px]"><div className="card animate-pulse motion-reduce:animate-none h-[132px]" /></div>
   if (data.configured === false) {
-    return <div className="card p-[18px] mb-[14px] text-[15px] text-ink-dim">Withdrawals are not connected to Numbers yet, so the real monthly spend cannot be shown.</div>
+    return <div className="card p-[18px] mb-[14px] text-[15px] text-ink-dim text-pretty">Withdrawals are not connected to Numbers yet, so the real monthly spend cannot be shown.</div>
   }
 
   const start = data.start_month || START
@@ -119,7 +120,7 @@ function Spent({ load }) {
     return (
       <div className="card p-[18px] mb-[14px]">
         <div className="text-[15px] text-ink">Tracking starts in {monthLabel(start)}.</div>
-        <div className="text-[14px] text-ink-dim mt-1">From then on, every transfer from the business account to your own accounts is added here as it leaves, and the month closes on its last day.</div>
+        <div className="text-[14px] text-ink-dim mt-1 text-pretty">From then on, every transfer from the business account to your own accounts is added here as it leaves, and the month closes on its last day.</div>
       </div>
     )
   }
@@ -137,7 +138,7 @@ function Spent({ load }) {
             <div className="text-[14px] text-ink-dim">
               {items.length ? `${items.length} ${items.length === 1 ? 'transfer' : 'transfers'}` : 'No transfers yet'}{open ? ' so far' : ''}
             </div>
-            <div className="text-[13px] text-ink-dim mt-2">An upper estimate: money counts when it leaves the account, not when you use it.</div>
+            <div className="text-[13px] text-ink-dim mt-2 text-pretty">An upper estimate: money counts when it leaves the account, not when you use it.</div>
           </div>
 
           <div className="card p-[18px]">

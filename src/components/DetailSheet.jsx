@@ -44,22 +44,22 @@ export default function DetailSheet({ open, onClose, title, subtitle, avatar, am
   return (
     <div className="fixed inset-0 z-[400]" aria-modal="true" role="dialog">
       <div
-        className={`absolute inset-0 bg-[rgba(8,8,12,0.55)] backdrop-blur-[5px] transition-opacity duration-200 ease-out ${shown ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 backdrop-modal transition-opacity duration-200 ease-out ${shown ? 'opacity-100' : 'opacity-0'}`}
         onClick={onClose}
       />
       <div
         className={`absolute left-0 right-0 bottom-0 sheet-max scroll-contain overflow-y-auto bg-surface surface-raised border-t border-line rounded-t-[20px] p-[10px_18px_24px]
           sm:left-auto sm:top-0 sm:bottom-0 sm:right-0 sm:w-[380px] sm:max-h-none sm:h-full sm:rounded-none sm:border-t-0 sm:border-l sm:p-6
-          transition-[transform,opacity] duration-200 ease-out ${shown ? 'opacity-100 translate-y-0 sm:translate-x-0' : 'opacity-0 motion-safe:translate-y-6 motion-safe:sm:translate-y-0 motion-safe:sm:translate-x-6'}`}
+          transition-[transform,opacity] duration-200 ease-out ${shown ? 'opacity-100 translate-y-0 sm:translate-x-0' : 'opacity-0 motion-safe:translate-y-full motion-safe:sm:translate-y-0 motion-safe:sm:translate-x-full'}`}
       >
-        <div className="w-9 h-1 rounded-full bg-[#3A3A48] mx-auto mb-4 sm:hidden" />
-        <div className="flex items-center gap-3 mb-3">
+        <div className="w-9 h-1 rounded-full bg-white/[0.16] mx-auto mb-4 sm:hidden" />
+        <div className="flex items-start gap-3 mb-3">
           {avatar}
           <div className="flex-1 min-w-0">
-            <div className="text-[16px] text-ink truncate">{title}</div>
+            <div className="text-[16px] leading-[1.35] text-ink break-words text-pretty">{title}</div>
             {subtitle && <div className="text-[13px] text-ink-dim truncate">{subtitle}</div>}
           </div>
-          <button onClick={onClose} aria-label="Close" className="press hit hidden sm:inline-flex w-8 h-8 items-center justify-center rounded-lg border border-line text-ink-dim hover:text-ink">
+          <button onClick={onClose} aria-label="Close" className="press hit hidden sm:inline-flex w-8 h-8 items-center justify-center rounded-lg text-ink-dim hover:text-ink hover:bg-white/[0.06] transition-colors">
             <XIcon className="w-5 h-5" />
           </button>
         </div>

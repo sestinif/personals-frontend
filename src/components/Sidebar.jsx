@@ -1,31 +1,15 @@
 import Avatar from './Avatar'
 import BrandMark from './BrandMark'
-import { PlusIcon, ChartIcon, XIcon } from './Icons'
-
-function GearIcon({ className }) {
-  return (
-    <svg className={`ico ${className}`} fill="none" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
-    </svg>
-  )
-}
-
-function LogoutIcon({ className }) {
-  return (
-    <svg className={`ico ${className}`} fill="none" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
-    </svg>
-  )
-}
+import { PlusIcon, ChartIcon, XIcon, GearIcon, LogoutIcon } from './Icons'
 
 const itemClass = (active) =>
   `w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] transition-colors ${
-    active ? 'nav-active-pill text-ink' : 'text-ink-dim hover:bg-white/[0.03] hover:text-ink'
+    active ? 'nav-active-pill text-ink' : 'text-ink-dim hover:bg-white/[0.03] hover:text-ink active:bg-white/[0.05]'
   }`
 
 export default function Sidebar({ accounts, activeView, countFor, onSelect, onAddExpense, onAddAccount, onLogout, onClose }) {
   return (
-    <div className="w-[260px] h-full flex flex-col bg-bg border-r border-line sidebar-surface">
+    <div className="w-[260px] h-full flex flex-col bg-bg border-r border-line">
       <div className="px-5 py-5 flex items-center gap-3">
         <BrandMark size={36} />
         <div className="min-w-0">

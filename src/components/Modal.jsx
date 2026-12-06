@@ -35,7 +35,7 @@ export default function Modal({ open, onClose, title, children }) {
       onClick={(e) => { if (e.target === overlayRef.current) onClose() }}
     >
       <div
-        className="relative bg-surface surface-raised rounded-[14px] w-full max-w-md max-h-[calc(100vh-2rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto scroll-contain border border-line shadow-sheet fx"
+        className="relative bg-surface surface-raised rounded-[14px] w-full max-w-md max-h-[calc(100vh-2rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto scroll-contain border border-line fx"
         data-fx={isVisible ? 'on' : open ? 'pre' : 'out'}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-line">

@@ -56,7 +56,7 @@ export default function ExpenseForm({ expense, accounts, onSubmit, onCancel }) {
         <input {...noAutofill('personals-expense-name')} type="text" value={form.name} onChange={(e) => set({ name: e.target.value })} placeholder="Netflix, MacBook…" className={fieldClass} required />
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-3">
         <div>
           <label className={labelClass}>Type</label>
           <Segmented

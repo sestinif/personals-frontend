@@ -19,10 +19,11 @@ function ToastItem({ toast, onRemove }) {
     return () => { cancelAnimationFrame(raf); clearTimeout(t); clearTimeout(gone) }
   }, [onRemove])
 
+  // Neutral surface; the type is carried by the icon's shape and colour.
   const colors = {
-    success: 'bg-emerald-500 dark:bg-pos dark:text-bg',
-    error: 'bg-red-500 dark:bg-neg dark:text-bg',
-    info: 'bg-brand-500 dark:bg-accent-strong',
+    success: 'text-pos',
+    error: 'text-neg',
+    info: 'text-ink-dim',
   }
 
   const icons = {
@@ -46,12 +47,10 @@ function ToastItem({ toast, onRemove }) {
   return (
     <div
       data-fx={fx}
-      className={`fx flex items-center gap-3 px-4 py-3 rounded-xl text-white text-[14px] font-semibold toast-premium ${
-        colors[toast.type] || colors.info
-      }`}
+      className="fx toast-surface flex items-start gap-3 ps-3.5 pe-4 py-3 rounded-xl text-ink text-[14px] leading-[1.4] font-medium sm:max-w-[360px]"
     >
-      <span className="flex-shrink-0">{icons[toast.type] || icons.info}</span>
-      <span>{toast.message}</span>
+      <span className={`flex-shrink-0 mt-[1px] ${colors[toast.type] || colors.info}`}>{icons[toast.type] || icons.info}</span>
+      <span className="min-w-0 break-words text-pretty">{toast.message}</span>
     </div>
   )
 }
@@ -71,7 +70,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={addToast}>
       {children}
-      <div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-2">
+      <div role="status" aria-live="polite" className="fixed bottom-6 inset-x-4 sm:inset-x-auto sm:right-6 z-[100] flex flex-col items-stretch sm:items-end gap-2 pointer-events-none">
         {toasts.map((toast) => (
           <ToastItem key={toast.id} toast={toast} onRemove={() => removeToast(toast.id)} />
         ))}

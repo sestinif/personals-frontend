@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import BrandMark from './BrandMark'
 
-const fieldClass = 'w-full h-11 px-3 bg-transparent border border-line-strong rounded-lg text-ink text-[17px] placeholder:text-ink-dim focus:border-accent outline-none transition-colors'
+const fieldClass = 'w-full h-11 px-3 bg-transparent border border-line-strong rounded-lg text-ink text-[16px] placeholder:text-ink-dim focus:border-accent outline-none transition-colors'
 
 export default function AuthPage({ onAuth, apiUrl }) {
   const [username, setUsername] = useState('')
@@ -33,7 +33,7 @@ export default function AuthPage({ onAuth, apiUrl }) {
     <div className="app-fill bg-bg app-canvas flex items-center justify-center p-4">
       <div className="w-full max-w-[360px]">
         <div className="text-center mb-7">
-          <BrandMark size={48} className="mx-auto mb-4 drop-shadow-[0_8px_18px_rgba(0,0,0,0.55)]" />
+          <BrandMark size={48} className="mx-auto mb-4" />
           <h1 className="text-[25px] font-medium text-ink tracking-tight">Personals</h1>
           <p className="text-[14px] text-ink-dim mt-1">Sign in to your account</p>
         </div>
@@ -42,11 +42,11 @@ export default function AuthPage({ onAuth, apiUrl }) {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-[13px] text-ink-dim mb-1.5">Username</label>
-              <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Your username" className={fieldClass} required autoFocus autoComplete="username" />
+              <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} className={fieldClass} required autoFocus autoComplete="username" />
             </div>
             <div>
               <label className="block text-[13px] text-ink-dim mb-1.5">Password</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" className={fieldClass} required autoComplete="current-password" />
+              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={fieldClass} required autoComplete="current-password" />
             </div>
 
             {error && (

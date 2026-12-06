@@ -5,21 +5,28 @@
 /* ============================================================
    Mercury dark — Personals
    Page #14141B · Surface #1B1B24 · Elevated #23232E
-   Ink #EDEDF3 · Muted #9A9AA8 · Indigo #8D9BFF
+   Ink #EDEDF3 · Muted #9A9AA8 · Indigo #8D9BFF (the one accent)
    Green #4FD1A1 (gain/in) · Rose #F58A9B (loss/destructive)
-   1px hairlines, Hanken Grotesk only, tabular numbers. Depth comes from the
-   "Premium layer" at the bottom of this file.
+   Flat surfaces, no gradients, no glows, no fills that pretend to be light.
+   Depth only where something floats (sheet, dialog, toast), from black
+   layered shadows. Hanken Grotesk only, tabular figures.
    ============================================================ */
 
 @layer base {
-  * {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Controls answer the tap at once and never select their own label on long-press. Content text stays selectable. */
+  button, a, [role="button"] {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
   }
   body {
     font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
-    font-feature-settings: 'tnum' 1, 'cv05' 1, 'ss01' 1;
-    font-synthesis: none;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'cv05' 1, 'ss01' 1;
     letter-spacing: -0.005em;
     background-color: #14141B;
     color: #EDEDF3;
@@ -27,212 +34,96 @@
   ::selection { background: rgba(141, 155, 255, 0.28); color: #EDEDF3; }
 }
 
-@layer components {
-  .card {
-    background-color: #1B1B24;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-  }
-  .input {
-    width: 100%;
-    background-color: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 8px;
-    color: #EDEDF3;
-    outline: none;
-    transition-property: border-color;
-    transition-duration: 0.15s;
-  }
-  .input::placeholder { color: #9A9AA8; }
-  .input:focus { border-color: #8D9BFF; box-shadow: none; }
-  .btn-accent {
-    background: #8D9BFF;
-    color: #14141B;
-    border-radius: 999px;
-    transition-property: background-color;
-    transition-duration: 0.15s;
-  }
-  }
-@media (hover: hover) { .btn-accent:hover { background: #A3AEFF; } }
-
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.16); }
+@media (hover: hover) { ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.16); } }
 
-/* ---- Ornaments off (grain, orbs, glass, sheen, lift, glow) ---- */
-.bg-noise::after { content: none; }
-.ambient-orb { display: none; }
 
-.bg-depth { background-color: #14141B; }
-.dark .bg-depth { background-color: #14141B; }
+/* ---- Surfaces ---------------------------------------------------------- */
 
-.glass, .dark .glass { background: #14141B; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.sidebar-depth, .dark .sidebar-depth { background: #14141B !important; }
-.dark .sidebar-depth::after { content: none; }
+/* Page: flat. */
+.app-canvas { background: #14141B; }
 
-.card-premium {
-  position: relative;
+/* Card: one flat surface, edged by a hairline ring. The transparent border keeps an edge in forced-colors mode. */
+.card {
   background: #1B1B24;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
   border-radius: 12px;
-  box-shadow: none;
-}
-@media (hover: hover) { .card-premium:hover { border-color: rgba(255, 255, 255, 0.16); box-shadow: none; transform: none; } }
-.dark .card-premium { background: #1B1B24; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: none; }
-@media (hover: hover) { .dark .card-premium:hover { border-color: rgba(255, 255, 255, 0.16); box-shadow: none; transform: none; } }
-
-.stat-card { position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: none; }
-.stat-card::before, .stat-card::after { content: none; }
-.stat-card .shine { display: none; }
-
-.shimmer { background: linear-gradient(90deg, #1B1B24 25%, #23232E 50%, #1B1B24 75%); background-size: 200% 100%; animation: shimmer 2s linear infinite; }
-.dark .shimmer { background: linear-gradient(90deg, #1B1B24 25%, #23232E 50%, #1B1B24 75%); background-size: 200% 100%; }
-
-/* Staged entrance: opacity + 4px blur + 12px rise over 300ms, groups 100ms apart.
-   The hidden state sits in the keyframe's `from`, so nothing stays invisible if it never runs. */
-.stagger > * { animation: fadeUp 300ms ease-out both; }
-.stagger > *:nth-child(2) { animation-delay: 100ms; }
-.stagger > *:nth-child(3) { animation-delay: 200ms; }
-.stagger > *:nth-child(4) { animation-delay: 300ms; }
-.stagger > *:nth-child(n+5) { animation-delay: 400ms; }
-
-@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } }
-@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-
-/* Modal backdrop — flat */
-.backdrop-modal, .dark .backdrop-modal { background: rgba(8, 8, 12, 0.62); backdrop-filter: none; }
-
-/* Buttons — no sheen */
-.btn-premium { position: relative; overflow: hidden; box-shadow: none; }
-.btn-premium::before, .btn-premium::after { content: none; }
-.btn-glow { animation: none; }
-
-/* Expense row */
-.expense-row { position: relative; transition-property: background-color; transition-duration: 0.15s; }
-.expense-row::before { content: none; }
-@media (hover: hover) { .expense-row:hover, .dark .expense-row:hover { background: rgba(255, 255, 255, 0.02); } }
-
-/* Numbers → Hanken Grotesk tabular (JetBrains Mono out) */
-.font-number { font-family: 'Hanken Grotesk', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-
-/* Depth / rails / dividers — neutral */
-.text-depth, .dark .text-depth { text-shadow: none; }
-.sidebar-depth { position: relative; }
-.nav-active { position: relative; }
-.nav-active::before { content: none; }
-.input-depth, .dark .input-depth { box-shadow: none; }
-.input-depth:focus, .dark .input-depth:focus { box-shadow: none; }
-.icon-badge { box-shadow: none; }
-.divider-glow, .dark .divider-glow { height: 1px; background: rgba(255, 255, 255, 0.08); }
-.donut-glow { filter: none; }
-.toggle-pill { background: rgba(255, 255, 255, 0.04); }
-.dark .toggle-pill { background: rgba(255, 255, 255, 0.04); box-shadow: none; }
-.toggle-pill-active, .dark .toggle-pill-active { box-shadow: none; }
-.heading-premium, .dark .heading-premium { color: #EDEDF3; }
-.toast-premium { backdrop-filter: none; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5); }
-
-
-/* ============================================================
-   Premium layer — depth, material, light (on top of Mercury)
-   Rules: light comes from above (1px top highlight + a faint wash on the
-   page), shadows are black and layered — never coloured glows — and indigo
-   appears in a shadow only under the primary button, at low opacity.
-   No grain, no orbs, nothing that moves unless the user did something.
-   ============================================================ */
-:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
-
-.app-canvas {
-  background:
-    radial-gradient(900px 420px at 55% -90px, rgba(141, 155, 255, 0.075), transparent 70%),
-    #14141B;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+  background-clip: padding-box;
 }
 
-.card, .card-premium, .dark .card-premium {
-  background: linear-gradient(180deg, #1F1F29 0%, #1A1A23 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.055),
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 14px 32px -16px rgba(0, 0, 0, 0.6);
-}
-
-.sidebar-surface {
-  background: linear-gradient(180deg, #181821 0%, #13131A 100%);
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04), 10px 0 28px -18px rgba(0, 0, 0, 0.7);
-}
-.nav-active-pill {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.045));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
+/* Floating surfaces (dialog, detail sheet): one step lighter, black layered shadow. */
 .surface-raised {
-  background: linear-gradient(180deg, #22222D 0%, #1C1C26 100%);
+  background: #1F1F29;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 30px 70px -20px rgba(0, 0, 0, 0.75),
-    0 8px 24px -8px rgba(0, 0, 0, 0.5);
-}
-.backdrop-modal, .dark .backdrop-modal {
-  background: rgba(8, 8, 12, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+    0 24px 64px -16px rgba(0, 0, 0, 0.7),
+    0 8px 24px -8px rgba(0, 0, 0, 0.45);
 }
 
-/* Primary button: a lit edge on top, a soft indigo shadow underneath */
-button.bg-accent, a.bg-accent, .btn-accent {
-  background-image: linear-gradient(180deg, #A9B4FF 0%, #8D9BFF 100%);
+/* Toast: elevated neutral surface; the meaning sits in the icon and its colour. */
+.toast-surface {
+  background: #23232E;
+  border: 1px solid transparent;
+  background-clip: padding-box;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 8px 18px -8px rgba(141, 155, 255, 0.5);
-  transition: filter 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 12px 32px -8px rgba(0, 0, 0, 0.6),
+    0 2px 6px rgba(0, 0, 0, 0.3);
 }
-@media (hover: hover) { button.bg-accent:hover, a.bg-accent:hover, .btn-accent:hover { filter: brightness(1.07); } }
-button.bg-accent:active, a.bg-accent:active, .btn-accent:active {
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-button.bg-accent:disabled { filter: none; box-shadow: none; }
 
-/* Fields sit slightly inside the surface; focus lights a soft ring */
+/* One backdrop for every overlay: flat dim, no blur. */
+.backdrop-modal { background: rgba(8, 8, 12, 0.62); }
+
+/* Active nav item: a flat lighter fill. */
+.nav-active-pill { background: rgba(255, 255, 255, 0.06); }
+
+/* ---- Controls ---------------------------------------------------------- */
+
+/* Primary button: the one solid accent. Hover lightens via hover:bg-brand-700 (#A3AEFF). */
+.btn-accent {
+  background: #8D9BFF;
+  color: #14141B;
+  border-radius: 999px;
+}
+@media (hover: hover) { .btn-accent:hover { background: #A3AEFF; } }
+button.bg-accent:disabled { opacity: 0.5; }
+
+/* Fields: a faint fill inside the surface; focus lights a 3px ring. */
 input.border-line-strong, select.border-line-strong {
   background: rgba(255, 255, 255, 0.025);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
   transition-property: border-color, box-shadow, background-color;
-  transition-duration: 0.15s, 0.2s, 0.15s;
-  transition-timing-function: ease-out, var(--ease-out), ease-out;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
 }
 input.border-line-strong:focus, select.border-line-strong:focus {
   background: rgba(255, 255, 255, 0.035);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 3px rgba(141, 155, 255, 0.16);
+  box-shadow: 0 0 0 3px rgba(141, 155, 255, 0.18);
 }
 
-/* Big amounts: light weight, tight tracking, a faint top-to-bottom fade */
-.hero-amount {
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  background: linear-gradient(180deg, #FFFFFF 0%, #D6D9E8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.hero-amount .hero-dim { -webkit-text-fill-color: #6F7083; }
+/* Segmented controls: 2px inset + 1px border around 6px segments = 9px container */
+.seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; background: #14141B; }
 
-.bar-seg { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+/* Bars: 8px tall, 4px radius */
+.bar-track { height: 8px; border-radius: 4px; background: #23232E; overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 4px; }
 
-/* Reduced motion: entrances keep only the opacity fade; the shimmer stands still. */
-@media (prefers-reduced-motion: reduce) {
-  @keyframes fadeUp { from { opacity: 0; } }
-  .shimmer { animation: none; }
-}
+/* The figures read as one unit: one card divided by hairlines */
+.stat-card-group { display: grid; gap: 1px; overflow: hidden; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }
+.stat-card-group > * { padding: 16px 18px; background: #1B1B24; min-width: 0; }
+@media (max-width: 640px) { .stat-card-group > * { padding: 14px 12px; } }
 
+/* ---- Numbers ----------------------------------------------------------- */
 
-/* ============================================================
-   better-ui — one grammar across the family (Wealth, Calendar, Gym, Numbers)
-   Concentric radii (outer = inner + padding + border), 8px bars with a 4px
-   radius, grouped figures, 44px hit areas, press 0.96, no sticky hover.
-   ============================================================ */
+.font-number { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+/* Big amounts: light weight, tight tracking, solid ink. Currency and cents step back in grey. */
+.hero-amount { font-weight: 300; letter-spacing: -0.02em; color: #EDEDF3; }
+.hero-amount .hero-dim { color: #8A8A99; }
+
+/* ---- Layout helpers ---------------------------------------------------- */
 
 /* 100vh jumps with the mobile browser bar: dvh where it exists */
 .app-shell { height: 100vh; height: 100dvh; }
@@ -246,30 +137,32 @@ input.border-line-strong:focus, select.border-line-strong:focus {
 .hit { position: relative; }
 .hit::after { content: ''; position: absolute; inset: -6px -2px; }
 
+/* ---- Motion ------------------------------------------------------------ */
+
 /* Pressed controls: 0.96 over 150ms, never when disabled, only if motion is welcome */
 .press, button.bg-accent, a.bg-accent, .btn-accent { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   .press, button.bg-accent, a.bg-accent, .btn-accent {
-    transition-property: color, background-color, border-color, filter, box-shadow, scale;
-    transition-duration: 0.15s, 0.15s, 0.15s, 0.2s, 0.2s, 0.15s;
+    transition-property: color, background-color, border-color, scale;
+    transition-duration: 150ms;
     transition-timing-function: ease-out;
   }
   .press:not(:disabled):active, button.bg-accent:not(:disabled):active, a.bg-accent:active, .btn-accent:not(:disabled):active { scale: 0.96; }
 }
 
-/* Segmented controls: 2px inset, 9px container, 6px active segment */
-.seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; background: #14141B; }
+/* Staged entrance: opacity + 4px blur + 12px rise over 300ms, groups 100ms apart.
+   The hidden state sits in the keyframe's `from`, so nothing stays invisible if it never runs. */
+.stagger > * { animation: fadeUp 300ms ease-out both; }
+.stagger > *:nth-child(2) { animation-delay: 100ms; }
+.stagger > *:nth-child(3) { animation-delay: 200ms; }
+.stagger > *:nth-child(4) { animation-delay: 300ms; }
+.stagger > *:nth-child(n+5) { animation-delay: 400ms; }
 
-/* Bars: 8px tall, 4px radius */
-.bar-track { height: 8px; border-radius: 4px; background: #23232E; overflow: hidden; }
-.bar-fill { display: block; height: 100%; border-radius: 4px; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } }
 
-/* The figures read as one unit: one card divided by hairlines */
-.stat-card-group { display: grid; gap: 1px; overflow: hidden; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }
-.stat-card-group > * { padding: 16px 18px; background: #1B1B24; min-width: 0; }
-@media (max-width: 640px) { .stat-card-group > * { padding: 14px 12px; } }
-
-/* ---- better-ui, deep pass ---- */
+/* Loading placeholder (Skeleton) */
+.shimmer { background: linear-gradient(90deg, #1B1B24 25%, #23232E 50%, #1B1B24 75%); background-size: 200% 100%; animation: shimmer 2s linear infinite; }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
 /* Overlays (toast, dialog card): in = opacity + 4px blur + 12px rise, 300ms; out = opacity + 4px blur + 12px up, 150ms.
    Without motion, both are just an opacity fade. data-fx: pre (before mount frame) / on / out. */
@@ -282,7 +175,15 @@ input.border-line-strong:focus, select.border-line-strong:focus {
   .fx[data-fx='out'] { transform: translateY(-12px); filter: blur(4px); }
 }
 
-/* Icons: stroke follows the text beside them, in rendered pixels (not scaled with the icon).
+/* Reduced motion: entrances keep only the opacity fade; the shimmer stands still. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes fadeUp { from { opacity: 0; } }
+  .shimmer { animation: none; }
+}
+
+/* ---- Icons ------------------------------------------------------------- */
+
+/* Stroke follows the text beside it, in rendered pixels (not scaled with the icon).
    1.5px next to regular text; 2px on buttons, active items and medium text. Always currentColor. */
 .ico { stroke: currentColor; stroke-width: 1.5px; }
 .ico * { vector-effect: non-scaling-stroke; }
