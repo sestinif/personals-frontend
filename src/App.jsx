@@ -104,7 +104,7 @@ function AppContent({ onLogout }) {
     : null
 
   return (
-    <div className="flex app-shell bg-bg">
+    <div className="flex app-shell">
       {sidebarOpen && <div className="fixed inset-0 z-20 backdrop-modal md:hidden animate-fade-in" onClick={() => setSidebarOpen(false)} />}
 
       <aside className={`${sidebarOpen ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0 motion-reduce:translate-x-0 motion-reduce:pointer-events-none md:opacity-100'} fixed md:static z-30 h-full flex-shrink-0 transition-[transform,opacity] duration-200 ease-out md:translate-x-0`}>

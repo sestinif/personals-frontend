@@ -74,13 +74,13 @@ export default function DetailSheet({ open, onClose, title, subtitle, avatar, am
         </dl>
         <div className="flex gap-2 mt-7">
           {onEdit && (
-            <button onClick={onEdit} className="press flex-1 min-w-0 inline-flex items-center justify-center gap-2 h-12 px-3 whitespace-nowrap text-[15px] font-medium text-ink bg-white/[0.07] rounded-full hover:bg-white/[0.1] transition-colors">
+            <button onClick={onEdit} className="press flex-1 min-w-0 inline-flex items-center justify-center gap-2 h-12 px-3 whitespace-nowrap text-[15px] font-medium text-ink bg-surface2 rounded-full hover:bg-[#282828] transition-colors">
               <PencilIcon className="w-4 h-4" />Edit
             </button>
           )}
           <button
             onClick={handleDelete}
-            className={`press flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 h-12 px-3 whitespace-nowrap text-[15px] max-[360px]:text-[14px] font-medium text-neg rounded-full transition-colors ${armed ? 'bg-neg/[0.16]' : 'bg-white/[0.07] hover:bg-white/[0.1]'}`}
+            className={`press flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 h-12 px-3 whitespace-nowrap text-[15px] max-[360px]:text-[14px] font-medium text-neg rounded-full transition-colors ${armed ? 'bg-neg/[0.16]' : 'bg-surface2 hover:bg-[#282828]'}`}
           >
             <TrashIcon className="w-4 h-4" />{armed ? 'Confirm' : deleteLabel}
           </button>

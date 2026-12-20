@@ -52,7 +52,7 @@ export default function AccountForm({ account, onSubmit, onCancel }) {
               className={`press flex flex-col items-center gap-1.5 py-3 rounded-xl border text-[13px] transition-colors ${
                 form.icon === opt.value
                   ? 'border-accent bg-surface2 text-ink'
-                  : 'border-transparent bg-white/[0.03] text-ink-dim hover:text-ink'
+                  : 'border-transparent bg-surface2 text-ink-dim hover:text-ink'
               }`}
             >
               <AccountIcon icon={opt.value} className="w-5 h-5" />
@@ -63,7 +63,7 @@ export default function AccountForm({ account, onSubmit, onCancel }) {
       </div>
 
       <div className="flex gap-3 pt-1">
-        <button type="button" onClick={onCancel} className="press flex-1 h-12 text-[15px] font-medium text-ink bg-white/[0.07] rounded-full hover:bg-white/[0.1] transition-colors">
+        <button type="button" onClick={onCancel} className="press flex-1 h-12 text-[15px] font-medium text-ink bg-surface2 rounded-full hover:bg-[#282828] transition-colors">
           Cancel
         </button>
         <button type="submit" className="flex-1 h-12 text-[15px] font-medium text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors">

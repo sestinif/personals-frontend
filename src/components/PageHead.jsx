@@ -7,7 +7,7 @@ export default function PageHead({ greeting, title, actionLabel, onAction }) {
     <div className="flex items-start justify-between gap-3 mb-8">
       <div className="min-w-0">
         {greeting && <div className="text-[14px] text-ink-dim">{greeting}</div>}
-        <h1 className="text-[28px] font-medium text-ink tracking-[-0.025em] leading-tight mt-0.5">{title}</h1>
+        <h1 className="text-[30px] max-[640px]:text-[28px] font-bold text-ink tracking-[-0.03em] leading-tight mt-0.5">{title}</h1>
       </div>
       {onAction && (
         <button

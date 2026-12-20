@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import BrandMark from './BrandMark'
 
-const fieldClass = 'w-full h-12 px-3.5 bg-transparent border border-line-strong rounded-xl text-ink text-[16px] placeholder:text-ink-dim focus:border-accent outline-none transition-colors'
+const fieldClass = 'w-full h-[52px] px-3.5 bg-transparent border-[1.5px] border-line-strong rounded-xl text-ink text-[16px] placeholder:text-ink-dim focus:border-accent outline-none transition-colors'
 
 export default function AuthPage({ onAuth, apiUrl }) {
   const [username, setUsername] = useState('')
@@ -30,15 +30,15 @@ export default function AuthPage({ onAuth, apiUrl }) {
   }
 
   return (
-    <div className="app-fill bg-bg app-canvas flex items-center justify-center px-4 pt-[calc(1rem_+_var(--sat))] pb-[calc(1rem_+_var(--sab))]">
+    <div className="app-fill app-canvas flex items-center justify-center px-6 pt-[calc(1rem_+_var(--sat))] pb-[calc(1rem_+_var(--sab))]">
       <div className="w-full max-w-[360px]">
-        <div className="text-center mb-7">
-          <BrandMark size={48} className="mx-auto mb-4" />
-          <h1 className="text-[28px] font-medium text-ink tracking-[-0.025em]">Personals</h1>
-          <p className="text-[14px] text-ink-dim mt-1">Sign in to your account</p>
+        <div className="mb-8">
+          <BrandMark size={44} className="mb-7" />
+          <h1 className="text-[40px] font-bold text-ink tracking-[-0.035em] leading-[1.1]">Personals</h1>
+          <p className="text-[15px] text-ink-dim mt-2">Sign in to your account</p>
         </div>
 
-        <div className="card p-7">
+        <div>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-[13px] text-ink-dim mb-1.5">Username</label>
@@ -55,7 +55,7 @@ export default function AuthPage({ onAuth, apiUrl }) {
               </div>
             )}
 
-            <button type="submit" disabled={loading} className="w-full h-12 text-[15px] font-medium text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            <button type="submit" disabled={loading} className="w-full h-[52px] mt-2 text-[16px] font-semibold text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
               {loading ? 'Signing In…' : 'Sign In'}
             </button>
           </form>

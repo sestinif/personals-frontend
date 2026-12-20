@@ -10,15 +10,15 @@ export default {
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
-        /* ===== Notte: near-black, flat, one indigo accent (same token names) ===== */
-        bg: '#0B0B0D',          // page background
-        surface: '#131316',      // the rare raised surface (sheet, dialog)
-        surface2: '#1C1C20',     // fills: secondary buttons, chips, logo tiles
+        /* ===== Notte, OKX pass: pure black, neutral greys, one indigo accent (same token names) ===== */
+        bg: '#000000',          // page background (opaque bars and drawer; the frame itself is transparent)
+        surface: '#121212',      // the rare raised surface (sheet, dialog)
+        surface2: '#1F1F1F',     // fills: secondary buttons, fields, chips, logo tiles
         line: 'rgba(255,255,255,0.07)',      // hairline (1px)
         'line-strong': 'rgba(255,255,255,0.14)', // field edge
         ink: '#F2F2F4',          // text primary
-        'ink-dim': '#8E8E98',    // text secondary (6.3:1 on bg)
-        'ink-faint': '#8E8E98',  // text tertiary (single secondary grey)
+        'ink-dim': '#8C8C8C',    // text secondary (6.9:1 on bg, 5.3:1 on a #1F1F1F pill)
+        'ink-faint': '#8C8C8C',  // text tertiary (single secondary grey)
         accent: '#8D9BFF',       // indigo accent / primary
         'accent-strong': '#8D9BFF', // flat: same indigo
         pos: '#4FD1A1',          // positive / gain
@@ -28,12 +28,12 @@ export default {
         'tone-1': '#4FD1A1',
         'tone-2': '#2E9C78',
         'tone-3': '#1D6350',
-        'tone-mute': '#3C3C46',
+        'tone-mute': '#3A3A3A',
 
         /* brand scale remapped to indigo so every brand-* utility adopts it */
         brand: {
-          50: '#1C1C20',
-          100: '#1C1C20',
+          50: '#1F1F1F',
+          100: '#1F1F1F',
           200: '#5F69B8',
           300: '#8D9BFF',
           400: '#8D9BFF',
@@ -42,7 +42,7 @@ export default {
           700: '#A3AEFF',
           800: '#5F69B8',
           900: '#3D4272',
-          950: '#1C1C20',
+          950: '#1F1F1F',
         },
       },
       animation: {

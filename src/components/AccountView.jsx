@@ -21,7 +21,7 @@ export default function AccountView({ account, expenses, onAddExpense, onEditExp
         <div className="flex items-center gap-3 min-w-0">
           <Avatar name={account.name} size={44} />
           <div className="min-w-0">
-            <h1 className="text-[24px] font-medium text-ink tracking-[-0.02em] leading-tight line-clamp-2 break-words text-balance">{account.name}</h1>
+            <h1 className="text-[26px] max-[640px]:text-[24px] font-bold text-ink tracking-[-0.025em] leading-tight line-clamp-2 break-words text-balance">{account.name}</h1>
             <div className="text-[14px] text-ink-dim">{items.length} active {items.length === 1 ? 'expense' : 'expenses'}</div>
           </div>
         </div>

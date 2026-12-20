@@ -96,7 +96,7 @@ function Frame() {
   const [view, setView] = useState('dashboard')
   const acct = view.startsWith('account-') ? accounts.find((a) => a.id === Number(view.replace('account-', ''))) : null
   return (
-    <div className="flex app-shell bg-bg">
+    <div className="flex app-shell">
       <Sidebar accounts={accounts} activeView={view} countFor={(id) => expenses.filter((e) => e.account_id === id).length} onSelect={setView} onAddExpense={noop} onAddAccount={noop} onLogout={noop} onClose={noop} />
       <main className="flex-1 overflow-y-auto">
         <div className="px-8 py-8 max-w-5xl">
@@ -114,7 +114,7 @@ export default function Preview() {
 
   if (p === 'login') return <AuthPage onAuth={noop} apiUrl="" />
   if (p === 'frame') return <Frame />
-  if (p.startsWith('overview')) return <div className="min-h-screen bg-bg text-ink"><div className="mx-auto max-w-5xl px-8 py-8"><Dashboard loadWithdrawals={wdLoad(p.split('-')[1])} /></div></div>
+  if (p.startsWith('overview')) return <div className="min-h-screen text-ink"><div className="mx-auto max-w-5xl px-8 py-8"><Dashboard loadWithdrawals={wdLoad(p.split('-')[1])} /></div></div>
 
   let content
   if (p === 'kit') content = <Kit />
@@ -134,7 +134,7 @@ export default function Preview() {
   else content = <Dashboard loadWithdrawals={wdLoad()} />
 
   return (
-    <div className="min-h-screen bg-bg text-ink">
+    <div className="min-h-screen text-ink">
       <div className="mx-auto max-w-5xl px-8 py-8">{content}</div>
     </div>
   )

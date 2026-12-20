@@ -96,7 +96,7 @@ export default function ExpenseForm({ expense, accounts, onSubmit, onCancel }) {
       </div>
 
       <div className="flex gap-3 pt-1">
-        <button type="button" onClick={onCancel} className="press flex-1 h-12 text-[15px] font-medium text-ink bg-white/[0.07] rounded-full hover:bg-white/[0.1] transition-colors">
+        <button type="button" onClick={onCancel} className="press flex-1 h-12 text-[15px] font-medium text-ink bg-surface2 rounded-full hover:bg-[#282828] transition-colors">
           Cancel
         </button>
         <button type="submit" className="flex-1 h-12 text-[15px] font-medium text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors">
