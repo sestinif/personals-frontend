@@ -42,7 +42,7 @@ export default function AccountView({ account, expenses, onAddExpense, onEditExp
         </div>
       </div>
 
-      <section className="mb-12">
+      <section className="okx-card mb-12 md:mb-10">
         <div className="text-[14px] text-ink-dim">Monthly Spend</div>
         <div className="mt-3"><HeroEur value={monthly} className="hero-md" /></div>
       </section>

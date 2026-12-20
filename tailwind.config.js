@@ -6,7 +6,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Geist', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],   // same family as Wealth
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {

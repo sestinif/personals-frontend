@@ -9,7 +9,7 @@
    Green #2EBD85 (gain/in) · Red #F0506E (loss/destructive) only
    Minimal premium: no cards on the pages, hierarchy from type and space,
    hairlines only between rows. Depth only where something floats (sheet,
-   dialog, toast), from black layered shadows. Geist, tabular figures.
+   dialog, toast), from black layered shadows. Inter as in Wealth, tabular figures.
    The one exception to "flat": the still charcoal shape behind the page.
    ============================================================ */
 
@@ -34,7 +34,7 @@
     user-select: none;
   }
   body {
-    font-family: 'Geist', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;   /* same as Wealth; 400-700 loaded */
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.005em;
     background-color: #000000;
@@ -77,6 +77,11 @@ body::before {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
   background-clip: padding-box;
 }
+
+/* Wealth's card: on a computer the key figures sit in a flat #121212 box (radius 16,
+   padding 20, no line). On a phone the page is the surface: the box loses its fill. */
+.okx-card { padding: 20px; background: #121212; border-radius: 16px; }
+@media (max-width: 767px) { .okx-card { padding: 0; background: none; border-radius: 0; } }
 
 /* A page section: no box, just room above and a small grey label. */
 .section-label { font-size: 13px; line-height: 1.3; color: #8C8C8C; }
@@ -151,23 +156,21 @@ input.border-line-strong:focus, select.border-line-strong:focus {
 
 .font-number { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 
-/* The hero amount: the biggest thing on the page. Tight Geist 700; the currency and the
-   cents step back in grey and sit high, like a price. Scales with the screen so a
-   five-figure month still fits at 320px. */
+/* The hero amount, set like Wealth's net worth: one line, € in white, the cents a
+   step quieter in grey, all the same size. 48px on a computer, scaled on a phone so a
+   six-figure month still fits at 320px. */
 .hero-amount {
-  display: inline-flex;
-  align-items: flex-start;
+  display: inline-block;
   font-weight: 700;
-  font-size: clamp(48px, 17vw, 88px);
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
   color: #FFFFFF;
   white-space: nowrap;
 }
-.hero-amount.hero-md { font-size: clamp(44px, 15vw, 72px); }
-.hero-amount .hero-dim { color: #8C8C8C; }
-.hero-amount .hero-cur { font-size: 0.45em; letter-spacing: 0; margin: 0.12em 0.08em 0 0; }
-.hero-amount .hero-dec { font-size: 0.4em; letter-spacing: -0.01em; margin: 0.12em 0 0 0.04em; }
+.hero-amount .hero-cur { color: #FFFFFF; }
+.hero-amount .hero-dec { color: #8C8C8C; }
+@media (max-width: 640px) { .hero-amount { font-size: clamp(30px, 11.3vw, 44px); } }
 
 /* ---- Layout helpers ---------------------------------------------------- */
 

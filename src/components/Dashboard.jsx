@@ -53,7 +53,7 @@ function MonthsCard({ months, selected, start, today, onGo }) {
   for (let m = today; m >= start && list.length < 12; m = shiftMonth(m, -1)) list.unshift({ month: m, total: byMonth.get(m) || 0 })
   const max = Math.max(1, ...list.map((m) => m.total))
   return (
-    <section className="grid grid-cols-[36px_minmax(0,1fr)_auto] gap-x-4">
+    <section className="okx-card grid grid-cols-[36px_minmax(0,1fr)_auto] gap-x-4">
       <h2 className="col-span-3 section-label mb-3">Month by Month</h2>
       {list.map((m) => (
         <button key={m.month} onClick={() => onGo(m.month)} className={`col-span-3 grid grid-cols-subgrid items-center py-3.5 border-t border-line text-[14px] text-left transition-colors hover:bg-white/[0.02] active:bg-white/[0.04] ${m.month === selected ? 'text-ink font-medium' : 'text-ink-dim'}`}>
@@ -128,9 +128,9 @@ function Spent({ load }) {
   return (
     <div className="mb-[14px]">
       <MonthNav month={data.month} start={start} today={today} onGo={go} />
-      <div className="grid grid-cols-1 min-[860px]:grid-cols-[1.5fr_1fr] gap-x-16 gap-y-12 items-start">
-        <div className="space-y-12">
-          <section>
+      <div className="grid grid-cols-1 min-[860px]:grid-cols-[1.5fr_1fr] gap-x-[14px] gap-y-12 md:gap-y-[14px] items-start">
+        <div className="space-y-12 md:space-y-10">
+          <section className="okx-card">
             <div className="text-[14px] text-ink-dim">{open ? 'Spent So Far in' : 'Spent in'} {monthLabel(data.month)}</div>
             <div className="mt-3 mb-4">
               <HeroAmount value={data.total_eur} />
