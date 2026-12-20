@@ -10,38 +10,38 @@ export default {
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
-        /* ===== Notte, OKX pass: pure black, neutral greys, one indigo accent (same token names) ===== */
+        /* ===== OKX, same as Wealth: pure black, neutral greys, white as the one accent (same token names) ===== */
         bg: '#000000',          // page background (opaque bars and drawer; the frame itself is transparent)
         surface: '#121212',      // the rare raised surface (sheet, dialog)
         surface2: '#1F1F1F',     // fills: secondary buttons, fields, chips, logo tiles
         line: 'rgba(255,255,255,0.07)',      // hairline (1px)
         'line-strong': 'rgba(255,255,255,0.14)', // field edge
-        ink: '#F2F2F4',          // text primary
+        ink: '#FFFFFF',          // text primary
         'ink-dim': '#8C8C8C',    // text secondary (6.9:1 on bg, 5.3:1 on a #1F1F1F pill)
         'ink-faint': '#8C8C8C',  // text tertiary (single secondary grey)
-        accent: '#8D9BFF',       // indigo accent / primary
-        'accent-strong': '#8D9BFF', // flat: same indigo
-        pos: '#4FD1A1',          // positive / gain
-        neg: '#F58A9B',          // negative / destructive
+        accent: '#FFFFFF',       // the one accent: primary button, active state, chart bar
+        'accent-strong': '#FFFFFF', // flat: same white
+        pos: '#2EBD85',          // positive / gain
+        neg: '#F0506E',          // negative / destructive
 
         /* distribution tones — greens + grey, assigned by position */
-        'tone-1': '#4FD1A1',
+        'tone-1': '#2EBD85',
         'tone-2': '#2E9C78',
         'tone-3': '#1D6350',
         'tone-mute': '#3A3A3A',
 
-        /* brand scale remapped to indigo so every brand-* utility adopts it */
+        /* brand scale remapped to white/greys so every brand-* utility adopts it */
         brand: {
           50: '#1F1F1F',
           100: '#1F1F1F',
-          200: '#5F69B8',
-          300: '#8D9BFF',
-          400: '#8D9BFF',
-          500: '#8D9BFF',
-          600: '#8D9BFF',
-          700: '#A3AEFF',
-          800: '#5F69B8',
-          900: '#3D4272',
+          200: '#8C8C8C',
+          300: '#FFFFFF',
+          400: '#FFFFFF',
+          500: '#FFFFFF',
+          600: '#FFFFFF',
+          700: '#E6E6E6',   // hover on the white primary
+          800: '#8C8C8C',
+          900: '#3A3A3A',
           950: '#1F1F1F',
         },
       },

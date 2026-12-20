@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 /* ============================================================
-   Notte — Personals, OKX pass (20/12/2026)
+   Personals, OKX pass (20/12/2026) — same tokens as Wealth
    Page #000 · Raised #121212 · Fill #1F1F1F (fields, buttons, pills)
-   Ink #F2F2F4 · Muted #8C8C8C · Indigo #8D9BFF (the one accent)
-   Green #4FD1A1 (gain/in) · Rose #F58A9B (loss/destructive)
+   Ink #FFF · Muted #8C8C8C · White is the one accent (primary, active, chart)
+   Green #2EBD85 (gain/in) · Red #F0506E (loss/destructive) only
    Minimal premium: no cards on the pages, hierarchy from type and space,
    hairlines only between rows. Depth only where something floats (sheet,
    dialog, toast), from black layered shadows. Geist, tabular figures.
@@ -38,9 +38,9 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.005em;
     background-color: #000000;
-    color: #F2F2F4;
+    color: #FFFFFF;
   }
-  ::selection { background: rgba(141, 155, 255, 0.28); color: #F2F2F4; }
+  ::selection { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
 }
 
 /* ---- The charcoal shape ------------------------------------------------
@@ -108,17 +108,17 @@ body::before {
 
 /* ---- Controls ---------------------------------------------------------- */
 
-/* Primary button: the one solid accent. Hover lightens via hover:bg-brand-700 (#A3AEFF). */
+/* Primary button: the one solid accent, white. Hover dims via hover:bg-brand-700 (#E6E6E6). */
 .btn-accent {
-  background: #8D9BFF;
-  color: #0B0B0D;
+  background: #FFFFFF;
+  color: #000000;
   border-radius: 999px;
 }
-@media (hover: hover) { .btn-accent:hover { background: #A3AEFF; } }
+@media (hover: hover) { .btn-accent:hover { background: #E6E6E6; } }
 button.bg-accent:disabled { opacity: 0.5; }
 
 /* Fields: grey pills as on the OKX sign-in. The edge is a transparent border
-   (forced-colors still draws it); focus lights it in the accent plus a 3px ring. */
+   (forced-colors still draws it); focus lights it in white plus a soft 3px ring. */
 input.border-line-strong, select.border-line-strong {
   background-color: #1F1F1F;
   border-color: transparent;
@@ -131,8 +131,8 @@ input.border-line-strong, select.border-line-strong {
 @media (hover: hover) { input.border-line-strong:hover:not(:focus), select.border-line-strong:hover:not(:focus) { background-color: #262626; } }
 input.border-line-strong:focus, select.border-line-strong:focus {
   background-color: #1F1F1F;
-  border-color: #8D9BFF;
-  box-shadow: 0 0 0 3px rgba(141, 155, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
 }
 
 /* Month switcher: no box, two round ghost arrows around the month. */
@@ -161,7 +161,7 @@ input.border-line-strong:focus, select.border-line-strong:focus {
   font-size: clamp(48px, 17vw, 88px);
   line-height: 0.95;
   letter-spacing: -0.05em;
-  color: #F2F2F4;
+  color: #FFFFFF;
   white-space: nowrap;
 }
 .hero-amount.hero-md { font-size: clamp(44px, 15vw, 72px); }

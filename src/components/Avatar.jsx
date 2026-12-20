@@ -2,9 +2,8 @@ import { useState } from 'react'
 import { bankBrand } from '../lib/banks'
 import { vendorDomain } from '../lib/vendors'
 
-// Indigo-family tones (same palette as the dashboard distribution) + one grey,
-// used only for the initials fallback chip.
-const TONES = [[141, 155, 255], [124, 134, 224], [95, 105, 184], [120, 128, 176]]
+// Neutral greys, as in Wealth: no colour for the initials fallback chip.
+const TONES = [[150, 150, 150], [130, 130, 130], [110, 110, 110], [170, 170, 170]]
 function toneFor(s) {
   let h = 0
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0
@@ -13,7 +12,7 @@ function toneFor(s) {
 
 // Avatar: shows the real logo of a bank or of whoever an expense is paid to
 // (Netflix, Spotify…), via Google's favicon service, cut to a circle like every
-// logo in the apps. Falls back to initials on a soft indigo chip when there is no
+// logo in the apps. Falls back to initials on a soft grey chip when there is no
 // known domain or the logo fails to load.
 export default function Avatar({ name, size = 32 }) {
   const [loaded, setLoaded] = useState(false)
@@ -38,7 +37,7 @@ export default function Avatar({ name, size = 32 }) {
         width: size,
         height: size,
         fontSize: Math.max(12, Math.round(size * 0.36)),
-        background: loaded ? '#1C1C20' : `rgba(${r},${g},${b},0.16)`,
+        background: loaded ? '#1F1F1F' : `rgba(${r},${g},${b},0.16)`,
         // Flat tile, no ring or halo: a hairline only keeps the edge on the dark page.
         boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.06)',
         color: `rgb(${Math.min(r + 70, 255)},${Math.min(g + 70, 255)},${Math.min(b + 70, 255)})`,
