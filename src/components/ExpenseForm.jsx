@@ -40,7 +40,7 @@ export default function ExpenseForm({ expense, accounts, onSubmit, onCancel }) {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (saving) return
-    const data = { ...form, amount: parseFloat(form.amount), account_id: parseInt(form.account_id) }
+    const data = { ...form, amount: parseFloat(form.amount), account_id: parseInt(form.account_id || accounts[0]?.id) }
     if (form.expense_type === 'subscription') data.end_date = ''
     setSaving(true)
     if ((await onSubmit(data)) === false) setSaving(false)

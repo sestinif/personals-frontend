@@ -19,7 +19,7 @@ export default function AuthPage({ onAuth, apiUrl }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       })
-      const data = await res.json()
+      const data = await res.json().catch(() => ({})) // a server waking up answers with a page, not JSON
       if (!res.ok) throw new Error(data.error || 'Something went wrong')
       onAuth(data.token, data.user)
     } catch (err) {

@@ -1,13 +1,17 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Avatar from './Avatar'
 import LedgerRow from './LedgerRow'
 import DetailSheet from './DetailSheet'
-import { eur, isYearly, monthlyOf, remaining, expenseSub, accountMonthly } from '../lib/expenses'
+import { endDay, eur, isYearly, monthlyOf, remaining, expenseSub, accountMonthly } from '../lib/expenses'
 
 // Expense register grouped by account. Each row opens the detail sheet.
 // Shared by the Overview and the account pages.
 export default function ExpenseLedger({ expenses, accounts, onEditExpense, onDeleteExpense, grouped = true, emptyLabel = 'No expenses' }) {
-  const [sel, setSel] = useState(null)
+  const [picked, setSel] = useState(null)
+  // The sheet keeps its content while it slides away
+  const last = useRef(null)
+  if (picked) last.current = picked
+  const sel = picked || last.current
   const selAccount = sel && accounts.find((a) => a.id === sel.account_id)
 
   const row = (e) => (
@@ -45,7 +49,7 @@ export default function ExpenseLedger({ expenses, accounts, onEditExpense, onDel
         : expenses.map(row)}
 
       <DetailSheet
-        open={!!sel}
+        open={!!picked}
         onClose={() => setSel(null)}
         title={sel?.name}
         subtitle={selAccount?.name}
@@ -55,7 +59,7 @@ export default function ExpenseLedger({ expenses, accounts, onEditExpense, onDel
           { label: 'Type', value: sel.expense_type === 'financing' ? 'Financing' : 'Subscription' },
           { label: 'Frequency', value: isYearly(sel) ? 'Yearly' : 'Monthly' },
           ...(sel.renewal_day && !isYearly(sel) ? [{ label: 'Renewal', value: `Day ${sel.renewal_day}` }] : []),
-          ...(sel.expense_type === 'financing' && sel.end_date ? [{ label: 'End Date', value: remaining(sel.end_date) }] : []),
+          ...(sel.expense_type === 'financing' && sel.end_date ? [{ label: 'End Date', value: `${endDay(sel.end_date)} · ${remaining(sel.end_date)}` }] : []),
           { label: 'Account', value: selAccount?.name || '—' },
         ] : []}
         onEdit={onEditExpense ? () => { const e = sel; setSel(null); onEditExpense(e) } : undefined}

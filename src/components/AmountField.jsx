@@ -15,6 +15,9 @@ export default function AmountField({ value, onChange, currency = '€', autoFoc
         value={value}
         onChange={(e) => onChange(e.target.value)}
         autoFocus={autoFocus}
+        required
+        // the wheel over a focused number field changes it by a cent without a word
+        onWheel={(e) => e.currentTarget.blur()}
         placeholder="0.00"
         className="flex-1 w-0 min-w-0 p-0 bg-transparent border-0 outline-none text-ink text-[44px] font-medium tracking-[-0.045em] font-number placeholder:text-ink-dim [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
       />

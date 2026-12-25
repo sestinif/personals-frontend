@@ -62,7 +62,9 @@ function AppContent({ onLogout }) {
   // Stable function: the Overview refetches whenever its identity changes
   const loadWithdrawals = useCallback((month) => api(`/withdrawals${month ? `?month=${month}` : ''}`), [])
 
-  const closeExpenseModal = () => setExpenseModal({ open: false, expense: null, defaultAccountId: null })
+  // What was open stays until the card has faded out: emptied at once, "Edit Expense" flashed into "New Expense"
+  const closeExpenseModal = () => setExpenseModal((m) => ({ ...m, open: false }))
+  const closeAccountModal = () => setAccountModal((m) => ({ ...m, open: false }))
 
   const handleSaveExpense = async (data) => {
     const isEdit = !!expenseModal.expense
@@ -100,7 +102,7 @@ function AppContent({ onLogout }) {
       toast(err.message, 'error')
       return false
     }
-    setAccountModal({ open: false, account: null })
+    closeAccountModal()
     toast(isEdit ? 'Account updated' : 'Account added', 'success')
     refresh()
   }
@@ -178,8 +180,8 @@ function AppContent({ onLogout }) {
         />
       </Modal>
 
-      <Modal open={accountModal.open} onClose={() => setAccountModal({ open: false, account: null })} title={accountModal.account ? 'Edit Account' : 'New Account'}>
-        <AccountForm account={accountModal.account} onSubmit={handleSaveAccount} onCancel={() => setAccountModal({ open: false, account: null })} />
+      <Modal open={accountModal.open} onClose={closeAccountModal} title={accountModal.account ? 'Edit Account' : 'New Account'}>
+        <AccountForm account={accountModal.account} onSubmit={handleSaveAccount} onCancel={closeAccountModal} />
       </Modal>
     </div>
   )

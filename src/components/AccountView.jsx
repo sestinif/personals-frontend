@@ -70,6 +70,7 @@ export default function AccountView({ account, expenses, onAddExpense, onEditExp
         onEdit={() => { setAcctSheet(false); onEditAccount(account) }}
         onDelete={() => { setAcctSheet(false); onDeleteAccount(account.id) }}
         deleteLabel="Delete Account"
+        deleteNote={items.length > 0 ? `Its ${items.length} ${items.length === 1 ? 'expense is' : 'expenses are'} deleted too.` : null}
       />
     </div>
   )

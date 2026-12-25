@@ -1,11 +1,12 @@
 // A ledger row: optional avatar, name + detail on the left, amount (+ optional sub) on the right.
-// The whole row is a button that opens the detail sheet.
+// With something to open the whole row is a button; without, it is plain text.
 export default function LedgerRow({ avatar, title, sub, amount, amountSub, tone, onClick }) {
   const amtClass = tone === 'up' ? 'text-pos' : tone === 'down' ? 'text-neg' : 'text-ink'
+  const Row = onClick ? 'button' : 'div'
   return (
-    <button
+    <Row
       onClick={onClick}
-      className="w-full grid grid-cols-[1fr_auto] gap-4 items-center py-4 border-t border-line text-left transition-colors hover:bg-white/[0.02] active:bg-white/[0.04]"
+      className={`w-full grid grid-cols-[1fr_auto] gap-4 items-center py-4 border-t border-line text-left ${onClick ? 'transition-colors hover:bg-white/[0.02] active:bg-white/[0.04]' : ''}`}
     >
       <span className="min-w-0 flex items-center gap-3">
         {avatar}
@@ -18,6 +19,6 @@ export default function LedgerRow({ avatar, title, sub, amount, amountSub, tone,
         <span className={`block text-[16px] font-medium font-number tracking-[-0.02em] ${amtClass}`}>{amount}</span>
         {amountSub && <span className="block text-[13px] text-ink-dim font-number mt-[1px]">{amountSub}</span>}
       </span>
-    </button>
+    </Row>
   )
 }

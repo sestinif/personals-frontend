@@ -3,11 +3,12 @@ import { XIcon, PencilIcon, TrashIcon } from './Icons'
 
 // Detail sheet: bottom sheet on phones (≤640px), right panel on desktop.
 // Closes on outside click / Esc. Destructive action uses double-confirm.
-export default function DetailSheet({ open, onClose, title, subtitle, avatar, amount, rows = [], onEdit, onDelete, deleteLabel = 'Delete' }) {
+export default function DetailSheet({ open, onClose, title, subtitle, avatar, amount, rows = [], onEdit, onDelete, deleteLabel = 'Delete', deleteNote }) {
   const [shown, setShown] = useState(false)
   const [render, setRender] = useState(false)
   const [armed, setArmed] = useState(false)
   const armTimer = useRef()
+  const armedAt = useRef(0)
 
   useEffect(() => {
     if (open) {
@@ -34,9 +35,11 @@ export default function DetailSheet({ open, onClose, title, subtitle, avatar, am
   const handleDelete = () => {
     if (!armed) {
       setArmed(true)
+      armedAt.current = Date.now()
       armTimer.current = setTimeout(() => setArmed(false), 4000)
       return
     }
+    if (Date.now() - armedAt.current < 400) return // a double click is not a confirmation
     clearTimeout(armTimer.current)
     onDelete()
   }
@@ -63,7 +66,8 @@ export default function DetailSheet({ open, onClose, title, subtitle, avatar, am
             <XIcon className="w-5 h-5" />
           </button>
         </div>
-        {amount && <div className="text-[clamp(32px,10vw,44px)] font-medium tracking-[-0.045em] leading-[1.05] text-ink mb-7 font-number break-words">{amount}</div>}
+        {/* A long amount goes to a new line before "/month", not inside the word */}
+        {amount && <div className="text-[clamp(32px,10vw,44px)] font-medium tracking-[-0.045em] leading-[1.05] text-ink mb-7 font-number break-words">{amount.replace('/', '\u200B/')}</div>}
         <dl>
           {rows.map((r, i) => (
             <div key={i} className="flex items-center justify-between gap-4 py-3 border-t border-line text-[15px]">
@@ -85,6 +89,7 @@ export default function DetailSheet({ open, onClose, title, subtitle, avatar, am
             <TrashIcon className="w-4 h-4" />{armed ? 'Confirm' : deleteLabel}
           </button>
         </div>
+        {armed && deleteNote && <div className="mt-3 text-[13px] text-neg text-right text-pretty">{deleteNote}</div>}
       </div>
     </div>
   )
