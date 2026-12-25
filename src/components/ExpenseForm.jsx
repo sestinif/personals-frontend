@@ -33,11 +33,17 @@ export default function ExpenseForm({ expense, accounts, onSubmit, onCancel }) {
 
   const set = (patch) => setForm((f) => ({ ...f, ...patch }))
 
-  const handleSubmit = (e) => {
+  // One save at a time: a double click on Add made two expenses. It stays on after a
+  // save that worked, because the form is still there while the card fades out.
+  const [saving, setSaving] = useState(false)
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    if (saving) return
     const data = { ...form, amount: parseFloat(form.amount), account_id: parseInt(form.account_id) }
     if (form.expense_type === 'subscription') data.end_date = ''
-    onSubmit(data)
+    setSaving(true)
+    if ((await onSubmit(data)) === false) setSaving(false)
   }
 
   const monthlyHint = form.frequency === 'yearly' && form.amount
@@ -99,7 +105,7 @@ export default function ExpenseForm({ expense, accounts, onSubmit, onCancel }) {
         <button type="button" onClick={onCancel} className="press flex-1 h-12 text-[15px] font-medium text-ink bg-surface2 rounded-full hover:bg-[#282828] transition-colors">
           Cancel
         </button>
-        <button type="submit" className="flex-1 h-12 text-[15px] font-medium text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors">
+        <button type="submit" disabled={saving} className="flex-1 h-12 text-[15px] font-medium text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
           {expense ? 'Update' : 'Add'}
         </button>
       </div>

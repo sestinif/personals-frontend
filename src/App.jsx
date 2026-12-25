@@ -52,7 +52,12 @@ function AppContent({ onLogout }) {
     setExpenses(exps)
   }, [])
 
-  useEffect(() => { loadData() }, [loadData])
+  // A failed load used to end in silence: an empty sidebar that read as "no accounts"
+  const refresh = useCallback(() => {
+    loadData().catch((err) => toast(err.message, 'error'))
+  }, [loadData, toast])
+
+  useEffect(() => { refresh() }, [refresh])
 
   // Stable function: the Overview refetches whenever its identity changes
   const loadWithdrawals = useCallback((month) => api(`/withdrawals${month ? `?month=${month}` : ''}`), [])
@@ -61,17 +66,28 @@ function AppContent({ onLogout }) {
 
   const handleSaveExpense = async (data) => {
     const isEdit = !!expenseModal.expense
-    if (isEdit) await api(`/expenses/${expenseModal.expense.id}`, { method: 'PUT', body: data })
-    else await api('/expenses', { method: 'POST', body: data })
+    try {
+      if (isEdit) await api(`/expenses/${expenseModal.expense.id}`, { method: 'PUT', body: data })
+      else await api('/expenses', { method: 'POST', body: data })
+    } catch (err) {
+      // keep the modal open with what was typed
+      toast(err.message, 'error')
+      return false
+    }
     closeExpenseModal()
     toast(isEdit ? 'Expense updated' : 'Expense added', 'success')
-    loadData()
+    refresh()
   }
 
   const handleDeleteExpense = async (id) => {
-    await api(`/expenses/${id}`, { method: 'DELETE' })
+    try {
+      await api(`/expenses/${id}`, { method: 'DELETE' })
+    } catch (err) {
+      toast(err.message, 'error')
+      return
+    }
     toast('Expense deleted', 'info')
-    loadData()
+    refresh()
   }
 
   const handleSaveAccount = async (data) => {
@@ -82,18 +98,23 @@ function AppContent({ onLogout }) {
     } catch (err) {
       // keep the modal open so the name can be changed
       toast(err.message, 'error')
-      return
+      return false
     }
     setAccountModal({ open: false, account: null })
     toast(isEdit ? 'Account updated' : 'Account added', 'success')
-    loadData()
+    refresh()
   }
 
   const handleDeleteAccount = async (id) => {
-    await api(`/accounts/${id}`, { method: 'DELETE' })
+    try {
+      await api(`/accounts/${id}`, { method: 'DELETE' })
+    } catch (err) {
+      toast(err.message, 'error')
+      return
+    }
     toast('Account deleted', 'info')
     setActiveView('dashboard')
-    loadData()
+    refresh()
   }
 
   const getExpensesForAccount = (id) => expenses.filter((e) => e.account_id === id)

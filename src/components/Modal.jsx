@@ -3,6 +3,9 @@ import { XIcon } from './Icons'
 
 export default function Modal({ open, onClose, title, children }) {
   const overlayRef = useRef()
+  // Where the press began: selecting text in a field and letting go outside the
+  // card also ends as a click on the backdrop, and closed the form with all in it.
+  const pressedOutside = useRef(false)
   const [isVisible, setIsVisible] = useState(false)
   const [shouldRender, setShouldRender] = useState(false)
 
@@ -32,7 +35,8 @@ export default function Modal({ open, onClose, title, children }) {
     <div
       ref={overlayRef}
       className={`fixed inset-0 z-50 backdrop-modal scroll-contain flex items-center justify-center px-4 pt-[calc(1rem_+_var(--sat))] pb-[calc(1rem_+_var(--sab))] transition-opacity ease-out ${isVisible ? 'opacity-100 duration-300' : 'opacity-0 duration-150'}`}
-      onClick={(e) => { if (e.target === overlayRef.current) onClose() }}
+      onMouseDown={(e) => { pressedOutside.current = e.target === overlayRef.current }}
+      onClick={(e) => { if (e.target === overlayRef.current && pressedOutside.current) onClose() }}
     >
       <div
         className="relative surface-raised rounded-[24px] w-full max-w-md max-h-[calc(100vh-2rem)] max-h-[calc(100dvh_-_2rem_-_var(--sat)_-_var(--sab))] overflow-y-auto scroll-contain fx"

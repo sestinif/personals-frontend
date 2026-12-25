@@ -19,10 +19,14 @@ export default function AccountForm({ account, onSubmit, onCancel }) {
     if (account) setForm({ name: account.name, icon: account.icon || 'credit-card' })
   }, [account])
 
-  const handleSubmit = (e) => {
+  const [saving, setSaving] = useState(false) // one save at a time, as in ExpenseForm
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    if (saving) return
     // color is kept in the DB but no longer shown; preserve it, default to indigo.
-    onSubmit({ name: form.name, icon: form.icon, color: account?.color || '#8D9BFF' })
+    setSaving(true)
+    if ((await onSubmit({ name: form.name, icon: form.icon, color: account?.color || '#8D9BFF' })) === false) setSaving(false)
   }
 
   return (
@@ -66,7 +70,7 @@ export default function AccountForm({ account, onSubmit, onCancel }) {
         <button type="button" onClick={onCancel} className="press flex-1 h-12 text-[15px] font-medium text-ink bg-surface2 rounded-full hover:bg-[#282828] transition-colors">
           Cancel
         </button>
-        <button type="submit" className="flex-1 h-12 text-[15px] font-medium text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors">
+        <button type="submit" disabled={saving} className="flex-1 h-12 text-[15px] font-medium text-bg bg-accent rounded-full hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
           {account ? 'Update' : 'Add'}
         </button>
       </div>
