@@ -1,13 +1,22 @@
 <!DOCTYPE html>
-<html lang="it" class="dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Personals — anteprima</title>
+    <!-- Sample data only: nothing but the font may come from outside, so the logos stay initials here -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; connect-src 'self' ws://localhost:* ws://127.0.0.1:*">
+    <title>Personals, preview</title>
     <meta name="theme-color" content="#0B0B0D">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      /* The app lives above the bar: sheets and dialogs stay inside the stage, nothing is covered */
+      .preview-stage { position: fixed; inset: 0 0 56px; transform: translateZ(0); overflow: hidden; }
+      .preview-stage .app-shell { height: 100%; }
+      .preview-stage .app-fill { min-height: 100%; }
+      .preview-bar { position: fixed; inset: auto 0 0; height: 56px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #F4F4F2; color: #111; font-size: 13px; }
+      .preview-bar select { height: 40px; min-width: 0; padding: 0 10px; border-radius: 10px; background: #E2E2DE; color: #111; color-scheme: light; }
+      @media (max-width: 640px) { .preview-bar span { display: none; } .preview-bar select { flex: 1; } }
+    </style>
   </head>
   <body class="antialiased">
     <div id="root"></div>

@@ -1,5 +1,4 @@
 import Avatar from './Avatar'
-import PageHead from './PageHead'
 
 // Money map: where the money leaves the LLC and what each account is for.
 // A reminder only, nothing here is calculated.
@@ -25,26 +24,23 @@ function Row({ name, use, note }) {
 
 export default function Settings() {
   return (
-    <div>
-      <PageHead title="Settings" />
-      <section>
-        <h2 className="section-label mb-3">Mapping</h2>
-        <div className="border-t border-line">
-          <div className="flex items-start gap-3 py-3.5">
-            <Avatar name={SOURCE.name} size={28} />
-            <div className="min-w-0 pt-[3px]">
-              <div className="text-[15px] text-ink break-words">{SOURCE.name}</div>
-              <div className="text-[13px] text-ink-dim text-pretty mt-[1px]">{SOURCE.note}</div>
-            </div>
-          </div>
-          <div className="ps-[14px] ms-[14px] border-s border-line">
-            {DESTINATIONS.map((d) => <Row key={d.name} {...d} />)}
-          </div>
-          <div className="mt-2 border-t border-line">
-            <Row {...SEPARATE} />
+    <section>
+      <h2 className="section-title mb-3">Mapping</h2>
+      <div className="border-t border-line">
+        <div className="flex items-start gap-3 py-3.5">
+          <Avatar name={SOURCE.name} size={28} />
+          <div className="min-w-0 pt-[3px]">
+            <div className="text-[15px] text-ink break-words">{SOURCE.name}</div>
+            <div className="text-[13px] text-ink-dim text-pretty mt-[1px]">{SOURCE.note}</div>
           </div>
         </div>
-      </section>
-    </div>
+        <div className="ps-[14px] ms-[14px] border-s border-line">
+          {DESTINATIONS.map((d) => <Row key={d.name} {...d} />)}
+        </div>
+        <div className="mt-2 border-t border-line">
+          <Row {...SEPARATE} />
+        </div>
+      </div>
+    </section>
   )
 }

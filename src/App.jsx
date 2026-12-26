@@ -1,204 +1,150 @@
-import { useState, useEffect, useCallback } from 'react'
-import Dashboard from './components/Dashboard'
-import AccountView from './components/AccountView'
-import Modal from './components/Modal'
-import ExpenseForm from './components/ExpenseForm'
-import AccountForm from './components/AccountForm'
+import { useRef, useState } from 'react'
 import AuthPage from './components/AuthPage'
+import AccountActions from './components/AccountActions'
+import AccountSheet from './components/AccountSheet'
+import Avatar from './components/Avatar'
+import BrandMark from './components/BrandMark'
+import ExpenseSheet from './components/ExpenseSheet'
+import Ledger from './components/Ledger'
 import Settings from './components/Settings'
-import Sidebar from './components/Sidebar'
-import { ToastProvider, useToast } from './components/Toast'
+import Sheet, { useSheet } from './components/Sheet'
+import { Financing, fixedTotal, plural } from './components/Fixed'
+import { FirstStart, LoadError, Loading, StaleNotice } from './components/States'
+import { ChevronIcon, GearIcon, LogoutIcon, PlusIcon } from './components/Icons'
+import { HeroEur } from './components/CountUp'
+import { SpentCard, monthLabel, useSpent } from './components/Spent'
+import { ToastProvider } from './components/Toast'
+import { API_BASE, api, setAuthToken, useData } from './useData'
+import { accountMonthly, eur } from './lib/expenses'
 
-const API_BASE = import.meta.env.VITE_API_URL || ''
-const API = API_BASE + '/api'
+// The figure that leads the page: 'fixed' (what goes out by itself every month) or
+// 'spent' (what really left the business account). Change the word and the two swap places.
+const FIRST_FIGURE = 'fixed'
 
-let authToken = localStorage.getItem('token')
+const loadWithdrawals = (month) => api(`/withdrawals${month ? `?month=${month}` : ''}`)
 
-async function api(path, opts = {}) {
-  const headers = { 'Content-Type': 'application/json' }
-  if (authToken) headers['Authorization'] = `Bearer ${authToken}`
-  const res = await fetch(`${API}${path}`, {
-    headers,
-    ...opts,
-    body: opts.body ? JSON.stringify(opts.body) : undefined,
-  })
-  if (res.status === 401) {
-    authToken = null
-    localStorage.removeItem('token')
-    window.location.reload()
-    throw new Error('Session expired')
-  }
-  if (!res.ok) {
-    const body = await res.json().catch(() => null)
-    throw new Error(body?.error || `API error: ${res.status}`)
-  }
-  return res.json()
-}
+// The whole app on one page. No sidebar, no account pages: an account is a filter.
+function OnePage({ onLogout, first }) {
+  const d = useData()
+  const s = useSpent(loadWithdrawals)
+  const [picked, setPicked] = useState(null)
+  const [settings, setSettings] = useState(false)
+  const [expense, openExpense, closeExpense] = useSheet()
+  const [account, openAccount, closeAccount] = useSheet()
+  const spent = useRef(null)
 
-function AppContent({ onLogout }) {
-  const toast = useToast()
-  const [dashboard, setDashboard] = useState(null)
-  const [accounts, setAccounts] = useState([])
-  const [expenses, setExpenses] = useState([])
-  const [activeView, setActiveView] = useState('dashboard')
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [expenseModal, setExpenseModal] = useState({ open: false, expense: null, defaultAccountId: null })
-  const [accountModal, setAccountModal] = useState({ open: false, account: null })
+  const active = d.accounts.find((a) => a.id === picked)
+  const shown = active ? d.expenses.filter((e) => e.account_id === active.id) : d.expenses
+  const total = fixedTotal(d.accounts, d.expenses)
+  const rows = d.accounts.map((a) => ({ a, sum: accountMonthly(a.id, d.expenses) })).sort((x, y) => y.sum - x.sum)
+  const addAccount = () => openAccount({})
+  const addExpense = () => openExpense({ accountId: active?.id })
+  const openRow = (e) => openExpense({ expense: e })
+  const spentFirst = first === 'spent'
+  const spentLine = !spentFirst && s.data?.month && !s.off && !s.early && !s.error
 
-  const loadData = useCallback(async () => {
-    const [dash, accs, exps] = await Promise.all([api('/dashboard'), api('/accounts'), api('/expenses')])
-    setDashboard(dash)
-    setAccounts(accs)
-    setExpenses(exps)
-  }, [])
+  const fixedColumn = (
+    <div className="min-w-0">
+      {d.failed ? <LoadError message={d.failed} onRetry={d.refresh} /> : d.loading ? <Loading h={300} /> : !d.accounts.length ? <FirstStart onAddAccount={addAccount} /> : (
+        <>
+          <header className={`op-hero ${total >= 10000 ? 'is-long' : ''}`}>
+            <h1 className="section-title">Fixed Every Month</h1>
+            <div className="mt-2.5"><HeroEur value={total} /></div>
+            <p className="mt-3.5 text-[15px] text-ink">{plural(d.expenses.length, 'expense')} on {plural(d.accounts.length, 'account')}</p>
+          </header>
 
-  // A failed load used to end in silence: an empty sidebar that read as "no accounts"
-  const refresh = useCallback(() => {
-    loadData().catch((err) => toast(err.message, 'error'))
-  }, [loadData, toast])
+          {total > 0 && (
+            <div className={`op-bar mt-6 ${active ? '' : 'is-all'}`} aria-hidden="true">
+              {rows.filter((r) => r.sum > 0).map((r) => <span key={r.a.id} className={active?.id === r.a.id ? 'is-on' : ''} style={{ flex: r.sum }} />)}
+            </div>
+          )}
+          <div className="op-accounts mt-3" role="group" aria-label="Show one account">
+            {rows.map(({ a, sum }) => (
+              <button key={a.id} type="button" aria-pressed={active?.id === a.id} onClick={() => setPicked(active?.id === a.id ? null : a.id)} className="op-acc">
+                <Avatar name={a.name} icon={a.icon} size={28} />
+                <span className="min-w-0">
+                  <span className="text-[13px] leading-[1.35] text-ink-dim break-words line-clamp-2">{a.name}</span>
+                  <span className="block text-[15px] leading-[1.35] font-medium font-number text-ink">{eur(sum)}</span>
+                </span>
+              </button>
+            ))}
+            <button type="button" onClick={addAccount} className="op-acc is-new"><span className="w-7 flex justify-center flex-shrink-0"><PlusIcon className="w-[18px] h-[18px]" /></span><span className="text-[14px]">New Account</span></button>
+          </div>
 
-  useEffect(() => { refresh() }, [refresh])
+          {spentLine && (
+            <button type="button" onClick={() => spent.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })} className="row-btn min-[1000px]:hidden mt-5 border-y border-line">
+              <span className="flex items-center justify-between gap-3 min-h-[52px] text-[15px]">
+                <span className="text-ink-dim">{s.data.month === s.today ? 'Spent So Far in' : 'Spent in'} {monthLabel(s.data.month)}</span>
+                <span className="flex items-center gap-2 font-medium font-number whitespace-nowrap">{eur(s.data.total_eur)}<ChevronIcon className="w-4 h-4 rotate-90 text-ink-dim" /></span>
+              </span>
+            </button>
+          )}
 
-  // Stable function: the Overview refetches whenever its identity changes
-  const loadWithdrawals = useCallback((month) => api(`/withdrawals${month ? `?month=${month}` : ''}`), [])
+          {active && (
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+              <div className="min-w-0">
+                <h2 className="text-[22px] font-bold tracking-[-0.02em] leading-[1.25] break-words">{active.name}</h2>
+                <p className="mt-1 text-[14px] text-ink-dim">{plural(shown.length, 'expense')}</p>
+              </div>
+              <AccountActions account={active} onEdit={() => openAccount({ account: active })} />
+            </div>
+          )}
+          <div className={active ? 'mt-3' : 'mt-7'}>
+            {d.expenses.length ? <Ledger expenses={shown} accounts={d.accounts} showAccount={!active} onOpen={openRow} limit={12} empty="No expenses on this account" /> : <FirstStart hasAccount onAddExpense={addExpense} />}
+          </div>
+          {/* On a phone the instalments follow the list; on a computer they sit in the right column */}
+          <div className="min-[1000px]:hidden mt-10 empty:hidden"><Financing expenses={shown} onOpen={openRow} /></div>
+        </>
+      )}
+    </div>
+  )
 
-  // What was open stays until the card has faded out: emptied at once, "Edit Expense" flashed into "New Expense"
-  const closeExpenseModal = () => setExpenseModal((m) => ({ ...m, open: false }))
-  const closeAccountModal = () => setAccountModal((m) => ({ ...m, open: false }))
-
-  const handleSaveExpense = async (data) => {
-    const isEdit = !!expenseModal.expense
-    try {
-      if (isEdit) await api(`/expenses/${expenseModal.expense.id}`, { method: 'PUT', body: data })
-      else await api('/expenses', { method: 'POST', body: data })
-    } catch (err) {
-      // keep the modal open with what was typed
-      toast(err.message, 'error')
-      return false
-    }
-    closeExpenseModal()
-    toast(isEdit ? 'Expense updated' : 'Expense added', 'success')
-    refresh()
-  }
-
-  const handleDeleteExpense = async (id) => {
-    try {
-      await api(`/expenses/${id}`, { method: 'DELETE' })
-    } catch (err) {
-      toast(err.message, 'error')
-      return
-    }
-    toast('Expense deleted', 'info')
-    refresh()
-  }
-
-  const handleSaveAccount = async (data) => {
-    const isEdit = !!accountModal.account
-    try {
-      if (isEdit) await api(`/accounts/${accountModal.account.id}`, { method: 'PUT', body: data })
-      else await api('/accounts', { method: 'POST', body: data })
-    } catch (err) {
-      // keep the modal open so the name can be changed
-      toast(err.message, 'error')
-      return false
-    }
-    closeAccountModal()
-    toast(isEdit ? 'Account updated' : 'Account added', 'success')
-    refresh()
-  }
-
-  const handleDeleteAccount = async (id) => {
-    try {
-      await api(`/accounts/${id}`, { method: 'DELETE' })
-    } catch (err) {
-      toast(err.message, 'error')
-      return
-    }
-    toast('Account deleted', 'info')
-    setActiveView('dashboard')
-    refresh()
-  }
-
-  const getExpensesForAccount = (id) => expenses.filter((e) => e.account_id === id)
-  const openAddExpense = (accountId) => setExpenseModal({ open: true, expense: null, defaultAccountId: accountId ?? accounts[0]?.id })
-
-  const activeAccount = activeView.startsWith('account-')
-    ? accounts.find((a) => a.id === parseInt(activeView.replace('account-', '')))
-    : null
+  const spentColumn = (
+    <div className="min-w-0 space-y-9">
+      <div ref={spent} className="scroll-mt-20"><SpentCard s={s} /></div>
+      <div className="max-[999px]:hidden"><Financing expenses={shown} onOpen={openRow} /></div>
+    </div>
+  )
 
   return (
-    <div className="flex app-shell">
-      {sidebarOpen && <div className="fixed inset-0 z-20 backdrop-modal md:hidden animate-fade-in" onClick={() => setSidebarOpen(false)} />}
-
-      <aside className={`${sidebarOpen ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0 motion-reduce:translate-x-0 motion-reduce:pointer-events-none md:opacity-100'} fixed md:static z-30 h-full flex-shrink-0 transition-[transform,opacity] duration-200 ease-out md:translate-x-0`}>
-        <Sidebar
-          accounts={accounts}
-          activeView={activeView}
-          countFor={(id) => getExpensesForAccount(id).length}
-          onSelect={(v) => { setActiveView(v); setSidebarOpen(false) }}
-          onAddExpense={() => { openAddExpense(); setSidebarOpen(false) }}
-          onAddAccount={() => { setAccountModal({ open: true, account: null }); setSidebarOpen(false) }}
-          onLogout={onLogout}
-          onClose={() => setSidebarOpen(false)}
-        />
-      </aside>
-
-      <main className="flex-1 overflow-y-auto app-canvas">
-        <div className="md:hidden sticky top-0 z-10 bg-bg px-3 pb-2 pt-[calc(0.5rem_+_var(--sat))]">
-          <button onClick={() => setSidebarOpen(true)} aria-label="Open menu" className="press hit w-10 h-10 inline-flex items-center justify-center rounded-full text-ink hover:bg-white/[0.05]">
-            <svg className="ico w-5 h-5" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
-          </button>
+    <main className="app-shell overflow-y-auto">
+      <div className="op-top">
+        <div className="op !pb-0 h-16 flex items-center gap-2">
+          <BrandMark size={30} />
+          <span className="ms-1 text-[15px] font-medium max-[374px]:sr-only">Personals</span>
+          <button type="button" onClick={() => setSettings(true)} aria-label="Settings" className="press icon-btn ml-auto"><GearIcon className="w-5 h-5" /></button>
+          <button type="button" onClick={onLogout} aria-label="Log Out" className="press icon-btn max-md:hidden"><LogoutIcon className="w-5 h-5" /></button>
+          {d.accounts.length > 0 && <button type="button" onClick={addExpense} className="h-11 ps-3.5 pe-4 inline-flex items-center gap-1.5 bg-accent text-bg rounded-full text-[14px] font-medium hover:bg-brand-700"><PlusIcon className="w-4 h-4" />New Expense</button>}
         </div>
+      </div>
 
-        <div key={activeView} className="px-6 md:px-12 pt-6 pb-[calc(4rem_+_var(--sab))] md:py-12 max-w-5xl">
-          {activeAccount ? (
-            <AccountView
-              account={activeAccount}
-              expenses={expenses}
-              onAddExpense={openAddExpense}
-              onEditExpense={(expense) => setExpenseModal({ open: true, expense, defaultAccountId: null })}
-              onDeleteExpense={handleDeleteExpense}
-              onEditAccount={(account) => setAccountModal({ open: true, account })}
-              onDeleteAccount={handleDeleteAccount}
-            />
-          ) : activeView === 'settings' ? (
-            <Settings />
-          ) : (
-            <Dashboard loadWithdrawals={loadWithdrawals} />
-          )}
+      <div className="op !pt-5 md:!pt-9">
+        {d.stale && <StaleNotice message={d.stale} onRetry={d.refresh} />}
+        <div className={`op-body ${spentFirst ? 'is-spent-first' : ''}`}>
+          {spentFirst ? <>{spentColumn}{fixedColumn}</> : <>{fixedColumn}{spentColumn}</>}
         </div>
-      </main>
+      </div>
 
-      <Modal open={expenseModal.open} onClose={closeExpenseModal} title={expenseModal.expense ? 'Edit Expense' : 'New Expense'}>
-        <ExpenseForm
-          expense={expenseModal.expense}
-          accounts={expenseModal.defaultAccountId
-            ? [accounts.find((a) => a.id === expenseModal.defaultAccountId), ...accounts.filter((a) => a.id !== expenseModal.defaultAccountId)].filter(Boolean)
-            : accounts}
-          onSubmit={handleSaveExpense}
-          onCancel={closeExpenseModal}
-        />
-      </Modal>
-
-      <Modal open={accountModal.open} onClose={closeAccountModal} title={accountModal.account ? 'Edit Account' : 'New Account'}>
-        <AccountForm account={accountModal.account} onSubmit={handleSaveAccount} onCancel={closeAccountModal} />
-      </Modal>
-    </div>
+      <ExpenseSheet {...expense} accounts={d.accounts} onClose={closeExpense} onSave={d.saveExpense} onDelete={d.deleteExpense} />
+      <AccountSheet {...account} count={d.expenses.filter((e) => e.account_id === account.account?.id).length} onClose={closeAccount} onSave={d.saveAccount}
+        onDelete={async (id) => { const failed = await d.deleteAccount(id); if (!failed) setPicked(null); return failed }} />
+      <Sheet open={settings} onClose={() => setSettings(false)} title="Settings" footer={<button type="button" onClick={onLogout} className="press ghost-btn w-full"><LogoutIcon className="w-4 h-4" />Log Out</button>}><Settings /></Sheet>
+    </main>
   )
 }
 
-export default function App() {
+export default function App({ first = FIRST_FIGURE }) {
   const [token, setToken] = useState(() => localStorage.getItem('token'))
 
   const handleAuth = (newToken, userData) => {
-    authToken = newToken
+    setAuthToken(newToken)
     localStorage.setItem('token', newToken)
     localStorage.setItem('user', JSON.stringify(userData))
     setToken(newToken)
   }
 
   const handleLogout = () => {
-    authToken = null
+    setAuthToken(null)
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     setToken(null)
@@ -208,7 +154,7 @@ export default function App() {
 
   return (
     <ToastProvider>
-      <AppContent onLogout={handleLogout} />
+      <OnePage onLogout={handleLogout} first={first} />
     </ToastProvider>
   )
 }

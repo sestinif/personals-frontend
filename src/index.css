@@ -70,15 +70,6 @@ body::before {
 /* Page: see-through, so the charcoal shape shows behind it. */
 .app-canvas { background: transparent; }
 
-/* Card: kept only for the few boxed states (login, settings, errors). One quiet step up, hairline ring. */
-.card {
-  background: #121212;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
-  background-clip: padding-box;
-}
-
 /* Wealth's card: on a computer the key figures sit in a flat #121212 box (radius 16,
    padding 20, no line). On a phone the page is the surface: the box loses its fill. */
 .okx-card { padding: 20px; background: #121212; border-radius: 16px; }
@@ -109,18 +100,9 @@ body::before {
 /* One backdrop for every overlay: flat dim, no blur. */
 .backdrop-modal { background: rgba(0, 0, 0, 0.62); }
 
-/* Active nav item: a flat lighter fill. */
-.nav-active-pill { background: rgba(255, 255, 255, 0.06); }
-
 /* ---- Controls ---------------------------------------------------------- */
 
-/* Primary button: the one solid accent, white. Hover dims via hover:bg-brand-700 (#E6E6E6). */
-.btn-accent {
-  background: #FFFFFF;
-  color: #000000;
-  border-radius: 999px;
-}
-@media (hover: hover) { .btn-accent:hover { background: #E6E6E6; } }
+/* Primary button: bg-accent, the one solid accent. Hover dims via hover:bg-brand-700 (#E6E6E6). */
 button.bg-accent:disabled { opacity: 0.5; }
 
 /* Fields: grey pills as on the OKX sign-in. The edge is a transparent border
@@ -141,17 +123,9 @@ input.border-line-strong:focus, select.border-line-strong:focus {
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
 }
 
-/* Month switcher: no box, two round ghost arrows around the month. */
-.seg { display: inline-flex; align-items: center; gap: 4px; }
-
 /* Bars: 4px, rounded ends, no track: the bar is the only ink. */
 .bar-track { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.04); overflow: hidden; }
 .bar-fill { display: block; height: 100%; border-radius: 2px; }
-
-/* The figures read as one unit: one card divided by hairlines */
-.stat-card-group { display: grid; gap: 1px; overflow: hidden; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 16px; }
-.stat-card-group > * { padding: 16px 18px; background: #000000; min-width: 0; }
-@media (max-width: 640px) { .stat-card-group > * { padding: 14px 12px; } }
 
 /* ---- Numbers ----------------------------------------------------------- */
 
@@ -178,41 +152,26 @@ input.border-line-strong:focus, select.border-line-strong:focus {
 /* 100vh jumps with the mobile browser bar: dvh where it exists */
 .app-shell { height: 100vh; height: 100dvh; }
 .app-fill { min-height: 100vh; min-height: 100dvh; }
-.sheet-max { max-height: 86vh; max-height: 86dvh; }
 
 /* Scrollable overlays never scroll the page behind them */
 .scroll-contain { overscroll-behavior: contain; }
 
 /* A 44px target behind the small controls, without making them bigger */
 .hit { position: relative; }
-.hit::after { content: ''; position: absolute; inset: -6px -2px; }
+.hit::after { content: ''; position: absolute; inset: -6px -8px; }
 
 /* ---- Motion ------------------------------------------------------------ */
 
 /* Pressed controls: 0.96 over 150ms, never when disabled, only if motion is welcome */
-.press, button.bg-accent, a.bg-accent, .btn-accent { -webkit-tap-highlight-color: transparent; }
+.press, button.bg-accent, a.bg-accent { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
-  .press, button.bg-accent, a.bg-accent, .btn-accent {
+  .press, button.bg-accent, a.bg-accent {
     transition-property: color, background-color, border-color, scale;
     transition-duration: 150ms;
     transition-timing-function: ease-out;
   }
-  .press:not(:disabled):active, button.bg-accent:not(:disabled):active, a.bg-accent:active, .btn-accent:not(:disabled):active { scale: 0.96; }
+  .press:not(:disabled):active, button.bg-accent:not(:disabled):active, a.bg-accent:active { scale: 0.96; }
 }
-
-/* Staged entrance: opacity + 4px blur + 12px rise over 300ms, groups 100ms apart.
-   The hidden state sits in the keyframe's `from`, so nothing stays invisible if it never runs. */
-.stagger > * { animation: fadeUp 300ms ease-out both; }
-.stagger > *:nth-child(2) { animation-delay: 100ms; }
-.stagger > *:nth-child(3) { animation-delay: 200ms; }
-.stagger > *:nth-child(4) { animation-delay: 300ms; }
-.stagger > *:nth-child(n+5) { animation-delay: 400ms; }
-
-@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } }
-
-/* Loading placeholder (Skeleton) */
-.shimmer { background: linear-gradient(90deg, #121212 25%, #1F1F1F 50%, #121212 75%); background-size: 200% 100%; animation: shimmer 2s linear infinite; }
-@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
 /* Overlays (toast, dialog card): in = opacity + 4px blur + 12px rise, 300ms; out = opacity + 4px blur + 12px up, 150ms.
    Without motion, both are just an opacity fade. data-fx: pre (before mount frame) / on / out. */
@@ -225,16 +184,100 @@ input.border-line-strong:focus, select.border-line-strong:focus {
   .fx[data-fx='out'] { transform: translateY(-12px); filter: blur(4px); }
 }
 
-/* Reduced motion: entrances keep only the opacity fade; the shimmer stands still. */
-@media (prefers-reduced-motion: reduce) {
-  @keyframes fadeUp { from { opacity: 0; } }
-  .shimmer { animation: none; }
-}
-
 /* ---- Icons ------------------------------------------------------------- */
 
 /* Stroke follows the text beside it, in rendered pixels (not scaled with the icon).
    1.5px next to regular text; 2px on buttons, active items and medium text. Always currentColor. */
 .ico { stroke: currentColor; stroke-width: 1.5px; }
 .ico * { vector-effect: non-scaling-stroke; }
-.press .ico, button.bg-accent .ico, a.bg-accent .ico, .font-medium .ico, .font-semibold .ico, .nav-active-pill .ico { stroke-width: 2px; }
+.press .ico, button.bg-accent .ico, a.bg-accent .ico, .font-medium .ico, .font-semibold .ico { stroke-width: 2px; }
+
+
+/* ============================================================
+   One page, 26/12/2026: one list shape, one place where things open.
+   ============================================================ */
+.section-title { font-size: 15px; line-height: 1.35; font-weight: 600; letter-spacing: -0.005em; color: #FFFFFF; }
+
+/* Keyboard focus, the same everywhere */
+:where(button, a, [tabindex]):focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+[role='dialog']:focus-visible { outline: none; }
+
+.icon-btn { width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; color: #8C8C8C; }
+.icon-btn:disabled { opacity: 0.3; }
+.ghost-btn { height: 44px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; background: #1F1F1F; color: #FFFFFF; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.ghost-btn .ico { stroke-width: 2px; }
+.more-btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 14px; color: #8C8C8C; }
+
+/* Rows that open something */
+.led-row { width: 100%; min-height: 64px; padding: 10px 0; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; text-align: start; }
+.row-btn { width: 100%; display: block; text-align: start; }
+.bar-row { width: 100%; min-height: 44px; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 14px; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 14px; text-align: start; }
+.bars { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 14px; }
+.bars .bar-row { grid-column: 1 / -1; grid-template-columns: subgrid; }
+.led-row, .row-btn, .bar-row { transition: background-color 120ms ease-out; }
+:is(.led-row, .row-btn, .bar-row):active { background-color: rgba(255, 255, 255, 0.05); }
+.bar-track { display: block; }
+
+/* One mark for every payment left */
+.ticks { display: flex; flex-wrap: wrap; gap: 4px 3px; margin-top: 10px; }
+.ticks i { width: 3px; height: 12px; border-radius: 1px; background: #FFFFFF; }
+
+/* The account icon inside its small tile: a finer line, or it fills in */
+.ava .ico { stroke-width: 1.25px; }
+
+/* Choices */
+.tab { position: relative; height: 44px; display: inline-flex; align-items: center; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 15px; color: #8C8C8C; cursor: pointer; white-space: nowrap; -webkit-user-select: none; user-select: none; }
+.tab:has(:checked) { border-color: #FFFFFF; color: #FFFFFF; font-weight: 600; }
+.pill { position: relative; min-height: 44px; max-width: 100%; padding: 6px 16px 6px 10px; display: inline-flex; align-items: center; gap: 8px; border-radius: 22px; background: #1F1F1F; font-size: 15px; line-height: 1.3; color: #B4B4B4; cursor: pointer; box-shadow: inset 0 0 0 1px transparent; -webkit-user-select: none; user-select: none; }
+.pill:has(:checked) { color: #FFFFFF; font-weight: 500; box-shadow: inset 0 0 0 1.5px #FFFFFF; }
+.tab:has(:focus-visible), .pill:has(:focus-visible) { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+.tab:has(:focus-visible) { border-radius: 4px; }
+.amount-input { appearance: textfield; }
+.amount-input::-webkit-outer-spin-button, .amount-input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+
+/* The sheet: right panel, or from the bottom on a phone */
+.sheet { position: absolute; display: flex; flex-direction: column; inset: 0 0 0 auto; width: 440px; max-width: 100%; padding-top: var(--sat); padding-right: var(--sar); border-inline-start: 1px solid rgba(255, 255, 255, 0.07); opacity: 0; transition: opacity 200ms ease-out; }
+.sheet.is-in { opacity: 1; }
+@media (max-width: 640px) { .sheet { inset: auto 0 0 0; width: auto; max-height: calc(100% - 24px - var(--sat)); padding: 0; border: 0; border-radius: 24px 24px 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sheet { translate: 32px 0; transition-property: opacity, translate; transition-timing-function: cubic-bezier(0.2, 0, 0, 1); transition-duration: 220ms; }
+  .sheet.is-in { translate: 0 0; }
+  @media (max-width: 640px) { .sheet { translate: 0 100%; opacity: 1; } }
+}
+
+@media (hover: hover) {
+  :is(.led-row, .row-btn, .bar-row):hover { background-color: rgba(255, 255, 255, 0.03); }
+  .icon-btn:not(:disabled):hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+  .ghost-btn:hover { background: #282828; }
+  .more-btn:hover, .tab:hover, .pill:hover { color: #FFFFFF; }
+}
+.card-head { min-height: 44px; margin-top: -8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* One page: the fixed total is the headline, the accounts are its legend and its filter. */
+.op { max-width: 1240px; margin: 0 auto; padding: 0 20px calc(64px + var(--sab)); }
+@media (min-width: 768px) { .op { padding-inline: 40px; } }
+.op-top { position: sticky; top: 0; z-index: 10; background: #000000; padding-top: var(--sat); }
+.op-hero .hero-amount { font-size: clamp(44px, 14.5vw, 92px); line-height: 1; letter-spacing: -0.055em; }
+.op-hero.is-long .hero-amount { font-size: clamp(32px, 11vw, 72px); }
+
+.op-bar { display: flex; gap: 2px; height: 8px; }
+.op-bar span { min-width: 3px; background: #6E6E6E; border-radius: 1px; transition: background-color 120ms ease-out; }
+.op-bar span:first-child { border-radius: 4px 1px 1px 4px; }
+.op-bar span:last-child { border-radius: 1px 4px 4px 1px; }
+.op-bar.is-all span:nth-child(1), .op-bar span.is-on { background: #FFFFFF; }
+.op-bar.is-all span:nth-child(2) { background: #B4B4B4; }
+.op-bar.is-all span:nth-child(3) { background: #8C8C8C; }
+
+.op-accounts { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+@media (max-width: 767px) { .op-accounts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.op-acc { min-height: 60px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; text-align: start; border-radius: 16px; background: #121212; box-shadow: inset 0 0 0 1.5px transparent; transition: background-color 120ms ease-out; }
+.op-acc[aria-pressed='true'] { background: #1F1F1F; box-shadow: inset 0 0 0 1.5px #FFFFFF; }
+.op-acc.is-new { background: none; color: #8C8C8C; }
+.op-acc:active { background: #1F1F1F; }
+@media (hover: hover) { .op-acc:hover { background: #1A1A1A; color: #FFFFFF; } }
+
+.op-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (min-width: 1000px) { .op-body { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 56px; } }
+/* FIRST_FIGURE = 'spent' in App.jsx: the real spend leads, the fixed total steps back */
+@media (min-width: 1000px) { .op-body.is-spent-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); } }
+.is-spent-first .op-hero .hero-amount { font-size: clamp(28px, 9vw, 36px); letter-spacing: -0.04em; }

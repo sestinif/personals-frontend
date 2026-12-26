@@ -20,8 +20,18 @@ export const expenses = [
   { id: 402, account_id: 4, name: 'Disney+', amount: 8.99, frequency: 'monthly', expense_type: 'subscription', renewal_day: '28', end_date: '' },
 ]
 
-export const dashboard = {
-  accounts,
-  grandTotal: accounts.reduce((s, a) => s + a.total, 0),
-  totalExpenses: expenses.length,
-}
+// Long names, big figures, a financing that has ended, a renewal day written in words.
+export const longAccounts = [
+  ...accounts,
+  { id: 9, name: 'Banca Popolare di Sondrio — Conto Corrente Cointestato Famiglia', color: '#333', icon: 'building' },
+]
+
+export const longExpenses = [
+  ...expenses,
+  { id: 901, account_id: 9, name: 'Assicurazione casa, auto e responsabilità civile del capofamiglia', amount: 12345.67, frequency: 'yearly', expense_type: 'subscription', renewal_day: '', end_date: '' },
+  { id: 902, account_id: 9, name: 'X', amount: 0.99, frequency: 'monthly', expense_type: 'subscription', renewal_day: '31', end_date: '' },
+  { id: 903, account_id: 9, name: 'Finanziamento cucina', amount: 9876.54, frequency: 'monthly', expense_type: 'financing', renewal_day: '1', end_date: '2031-06-01' },
+  { id: 904, account_id: 9, name: 'Dentista a rate', amount: 210, frequency: 'monthly', expense_type: 'financing', renewal_day: '10', end_date: '2026-06-01' },
+  { id: 905, account_id: 9, name: 'Quota condominio', amount: 145.5, frequency: 'monthly', expense_type: 'subscription', renewal_day: 'fine mese', end_date: '' },
+  { id: 906, account_id: 9, name: 'Scooter', amount: 89.9, frequency: 'monthly', expense_type: 'financing', renewal_day: '27', end_date: '2027-01-27' },
+]

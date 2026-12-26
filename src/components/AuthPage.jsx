@@ -41,16 +41,16 @@ export default function AuthPage({ onAuth, apiUrl }) {
         <div>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[13px] text-ink-dim mb-1.5">Username</label>
-              <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} className={fieldClass} required autoFocus autoComplete="username" />
+              <label htmlFor="username" className="block text-[13px] text-ink-dim mb-2">Username</label>
+              <input id="username" type="text" value={username} onChange={(e) => setUsername(e.target.value)} className={fieldClass} required autoFocus autoComplete="username" />
             </div>
             <div>
-              <label className="block text-[13px] text-ink-dim mb-1.5">Password</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={fieldClass} required autoComplete="current-password" />
+              <label htmlFor="password" className="block text-[13px] text-ink-dim mb-2">Password</label>
+              <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={fieldClass} required autoComplete="current-password" />
             </div>
 
             {error && (
-              <div className="px-3.5 py-3 rounded-xl bg-neg/[0.08]">
+              <div role="alert" className="px-3.5 py-3 rounded-xl bg-neg/[0.08]">
                 <p className="text-[14px] text-neg">{error}</p>
               </div>
             )}
